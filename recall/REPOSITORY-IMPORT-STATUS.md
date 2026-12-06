@@ -106,6 +106,25 @@ The Git-backed live ebuild should follow Gentoo's supported VCS live-ebuild mech
 
 These two ebuilds are planned work and are **not present in the current `romycore` tree yet**. After adding them, validate the complete install through Portage: dependency resolution, USE combinations, live Git fetch, local compilation, install image, service/config/data ownership, and a clean install/test path. Only then should the complete application be considered installable from `romycore`.
 
+
+### Hardware-independent and reproducible installation
+
+The complete `romycore` installation must be reproducible across the supported Gentoo hardware range, not tailored to the current development workstation. The current machine is a development/test target, not the hardware specification for Romy.
+
+Requirements for the application and its ebuilds:
+
+- Build from the authoritative Romy Git source on the target machine using that machine's Gentoo toolchain and explicit Portage configuration.
+- Do not hardcode the current workstation's GPU models, driver versions, device paths, storage mountpoints, model-store paths, runtime directories, endpoint ports, or locally installed backends as universal defaults.
+- Keep optional accelerator/backend support selectable through appropriate USE flags and dependency declarations. A CPU-only build/install must remain a supported baseline; CUDA, ROCm/HIP, Vulkan, and other backends must be enabled only when their build requirements are selected and satisfied.
+- Separate compile-time feature selection from runtime capability detection. At runtime, Romy must inspect the actual hardware, driver, and compute-runtime availability and advertise only capabilities that are usable on that installation.
+- First-run setup and Settings must allow each installation to discover and configure its own storage roots, runtime locations, model storage, and optional services. Do not assume the paths or storage arrangement of the development machine.
+- Keep machine-specific configuration and credentials outside the source repository and package payload. Installation should create or expose configuration defaults without overwriting existing user configuration.
+- Document a supported hardware/backend matrix and validate representative configurations, including CPU-only and the supported accelerator paths. Unsupported or unavailable accelerators should not prevent a valid CPU-capable installation.
+
+The initial portability target remains Gentoo Linux. Windows is a later separate equivalent client/application target, not a requirement to make the initial Gentoo package cross-platform.
+
+Here, reproducible installation means that another supported machine can obtain the same authoritative source and, with its own declared toolchain, USE settings, dependencies, and local configuration, build and install the same software capability set. It does not by itself claim bit-for-bit reproducible build artifacts; that would require a separate deterministic-build policy and validation.
+
 ## Migration objective and development-machine cutover
 
 The purpose of this repository-separation work is to make the three GitHub repositories the authoritative project sources, then switch the Gentoo development machine to work from those repositories. This is the planned workflow, not a later optional cleanup or a separate roadmap exercise.
