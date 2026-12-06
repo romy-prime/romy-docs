@@ -1,12 +1,28 @@
 # Project recall
 
-This directory preserves important context that is easy to lose between development sessions.
+This directory preserves important context that is easy to lose between development sessions. It is a working project memory, not a substitute for reading current source or checking live machine state.
 
-Prefer concise, factual records with these distinctions made explicit:
+## Current baseline and repository state
+
+- [Project baseline](PROJECT-BASELINE.md) — the three-repository split, package identity rules, virtual-provider model, original `setpkg` status, and runtime architecture.
+- [Repository import status](REPOSITORY-IMPORT-STATUS.md) — exact current GitHub repository state, imported overlay inventory, validation boundaries, and source-document reconciliation still needed before the `romy` source import.
+
+## Gentoo packaging references
+
+- [Gentoo package alternatives](GENTOO-PACKAGE-ALTERNATIVES.md) — the Wine virtual, eselect-wine variant selection, and eselect-repository management examples.
+- [Python/PyVista pipeline dependencies](PYVISTA-PIPELINE-DEPENDENCIES.md) — locally maintained `scooby`, `pyvista`, and `pyvista-validation` packages; historical abandoned experiments are explicitly separated from active packages.
+
+## ZN2 runtime and shared storage
+
+- [ZN2 Ollama state](ZN2-OLLAMA-STATE.md) — managed production endpoints, external test endpoint boundary, the directory-inode provider lock, test limits, and legacy-store migration status.
+
+## Record-keeping rules
+
+Prefer concise factual records and distinguish:
 
 - **Decision** — an agreed design or naming choice.
 - **Current state** — what the source or machine is configured to do.
-- **Validated** — behavior that was actually tested, including test limits.
+- **Validated** — behavior that was actually tested, including the test limits.
 - **Not validated / pending** — work that must not be described as complete.
 - **Historical** — facts that were true at a particular point but may have changed.
 
