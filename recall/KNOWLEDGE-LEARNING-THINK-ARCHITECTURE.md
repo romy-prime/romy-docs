@@ -128,3 +128,33 @@ For the initial Linux implementation, prefer a size-limited `tmpfs` mount over `
 The proposed 4 GB value is a maximum working-tier capacity, not 4 GB permanently reserved at boot. Actual RAM pressure, swap policy, memory available to inference, and the machine's memory budget must be considered before setting it. The final choice should be confirmed against the ZN2 kernel/configuration and workload.
 
 Reference: [Linux kernel tmpfs documentation](https://www.kernel.org/doc/html/latest/filesystems/tmpfs.html).
+
+
+## Context manager placement and ownership
+
+The context manager is an internal manager component of `romy-think`, following the same manager pattern used for Romy's Model Manager and Tool/App Manager. It is **not** a fourth top-level knowledge subsystem, a separate Romy product, or an independent service.
+
+The responsibility split is:
+
+- `romy-think` owns context policy, the active working set, tier placement/aging, context retrieval for reasoning, and the context-manager lifecycle.
+- The context manager owns the specialized context-processing workflow: durable backlog, queue state, scheduling, batching, retries, cancellation/interruption handling, status and diagnostics.
+- The approximately 0.5B-class model is a worker used by the context manager for classification, summarization, deduplication, relevance suggestions, and candidate diff preparation. The model is not itself the manager and does not own authoritative state.
+- Deterministic manager logic enforces storage quotas, provenance, access permissions, confirmation requirements, atomic writes, and retention rules. Model output is advisory and must pass validation before it can change durable knowledge.
+- The manager exposes its work through Romy's existing manager/job/status conventions rather than inventing a parallel supervision or job system.
+
+This is the same architectural idea as the existing manager components: a subsystem owns a bounded responsibility and its lifecycle, while specialized models and tools are managed workers behind its interface. It should integrate with Romy's existing Core orchestration instead of introducing a second supervisor.
+
+## Relationship between romy-know and the independent Knowledge Library
+
+`romy-know` is Romy's knowledge-base integration layer. It connects Romy's knowledge workflows to supported knowledge-base services through their documented interfaces.
+
+The existing Knowledge Library architecture remains an independent service with its own database, source connectors, document ingestion engine, indexing, durable ingestion jobs, storage, API, CLI, administration interface, backups, and lifecycle. Romy is a client of that service; it must not reach into or own the library's database, content files, or ingestion queue.
+
+Accordingly:
+
+- `romy-know` owns Romy's side of the integration, connection management, retrieval requests, and the mapping of Romy knowledge operations to supported knowledge-base APIs.
+- The Knowledge Library owns its own document/source ingestion and indexing jobs.
+- `romy-learn` owns Romy's live-session retention and the decision to prepare confirmed, provenance-preserving knowledge updates for an appropriate knowledge base.
+- `romy-think` and its context manager own the active context stream, processing backlog, and working-set tiers.
+
+The idle-triggered batch in `romy-learn` must not bypass a knowledge base's API or directly mutate its database. Where the target knowledge base supports immutable versions or append-only records, use those mechanisms; where it supports updates, preserve the original and link a confirmed diff/revision/alternate through the documented API. The exact API capabilities of each target must be checked rather than assumed.
