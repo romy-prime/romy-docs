@@ -90,6 +90,22 @@ The prepared v12.5 source tree contains the implementation changes and documenta
 Keep this source documentation with the software in `romy`. The online docs repository should link to and supplement it, not replace it.
 
 
+
+## Complete Romy application packages planned for `romycore`
+
+After the complete application source has been imported into `romy` and reconciled, the next packaging milestone is to make the complete Romy application installable through `romycore`. The overlay should not stop at packaging its underlying providers.
+
+Two live packages are planned:
+
+- **`romy-9999`** — the actual application ebuild. It should use Gentoo's Git live-source mechanism to fetch the Romy source from the authoritative GitHub repository, `https://github.com/romy-prime/romy.git`, tracking the agreed live branch (currently intended to be `main`). Portage should compile the checked-out source locally on the Gentoo machine using the machine's configured toolchain and USE configuration. This is a live source build, not a binary-distribution package and not a copied source snapshot maintained separately in the overlay.
+- **`romy-meta-9999`** — the aggregate/meta package for installing the complete Romy stack from `romycore`. It should pull in the Romy application and the required companion packages so the supported integrated installation can be installed as a coherent set. Optional capabilities should remain selectable rather than being made mandatory without a dependency/feature reason.
+
+The exact Portage category, slots, USE flags, dependency graph, optional-feature boundaries, install paths, service integration, and package split must be derived from the imported application source and its actual runtime requirements. Do not guess these from package names or from the current provider ebuilds alone. The meta package must depend on the appropriate Romy package interfaces and must not duplicate dependency ownership already handled by the application ebuild.
+
+The Git-backed live ebuild should follow Gentoo's supported VCS live-ebuild mechanism (expected to be `git-r3`) and fetch the repository during Portage's source-fetch/unpack workflow before compilation. It should track the selected live branch rather than pinning a release tarball or a fixed commit. A new commit in GitHub becomes the source used by a subsequent live-package fetch/rebuild; `-9999` does **not** mean an already-installed binary rebuilds itself automatically whenever GitHub changes. The development/update workflow must explicitly trigger the Portage live rebuild when the source has advanced.
+
+These two ebuilds are planned work and are **not present in the current `romycore` tree yet**. After adding them, validate the complete install through Portage: dependency resolution, USE combinations, live Git fetch, local compilation, install image, service/config/data ownership, and a clean install/test path. Only then should the complete application be considered installable from `romycore`.
+
 ## Migration objective and development-machine cutover
 
 The purpose of this repository-separation work is to make the three GitHub repositories the authoritative project sources, then switch the Gentoo development machine to work from those repositories. This is the planned workflow, not a later optional cleanup or a separate roadmap exercise.
@@ -97,10 +113,11 @@ The purpose of this repository-separation work is to make the three GitHub repos
 The intended sequence is:
 
 1. **Populate and reconcile the repositories.** Put the complete Romy application source and its software-owned documentation in `romy`; keep the Gentoo overlay and packaging in `romycore`; keep online guides and durable project recall in `romy-docs`.
-2. **Validate repository contents and boundaries.** Confirm the application source import is complete, source documentation agrees with the current implementation and package identities, and the overlay's package/virtual relationships and patches are checked. Record what has and has not been validated.
-3. **Prepare the development-machine cutover.** Identify the current local working trees and any local-only changes; preserve or commit needed work before changing the machine's working source. Do not overwrite or discard local changes as part of the switch.
-4. **Switch the development machine to repository checkouts.** Configure the machine to pull/update from the three GitHub repositories according to their distinct responsibilities. Development then proceeds against those checkouts, with changes committed and pushed to the appropriate repository.
-5. **Verify the new workflow.** Confirm the machine is using the intended repository remotes and branches, that the working trees are clean or have explicitly understood local changes, and that normal build/test/package workflows operate from the repository checkouts.
+2. **Build the complete application ebuilds.** After the source is present in `romy`, add `romy-9999` and `romy-meta-9999` to `romycore`. The application ebuild fetches the live source from the Romy GitHub repository and compiles it locally; the meta package provides the aggregate installation of the complete Romy stack.
+3. **Validate repository contents and installability.** Confirm the source import is complete, source documentation agrees with the implementation, and the provider/virtual relationships plus the new application ebuilds resolve and build through Portage. Test the full install path and record what has and has not been validated.
+4. **Prepare the development-machine cutover.** Identify the current local working trees and any local-only changes; preserve or commit needed work before changing the machine's working source. Do not overwrite or discard local changes as part of the switch.
+5. **Switch the development machine to repository checkouts.** Configure the machine to pull/update from the three GitHub repositories according to their distinct responsibilities. Development then proceeds against those checkouts, with changes committed and pushed to the appropriate repository. Portage live-package rebuilds should be triggered when the tracked Git source advances; a `-9999` package does not rebuild itself automatically on every push.
+6. **Verify the new workflow.** Confirm the machine is using the intended repository remotes and branches, that the working trees are clean or have explicitly understood local changes, and that normal build/test/package workflows operate from the repository checkouts.
 
 Until those steps are complete, the local development environment and repository imports must be treated as a migration in progress. Do not describe the machine as having switched over merely because the repositories exist on GitHub.
 
