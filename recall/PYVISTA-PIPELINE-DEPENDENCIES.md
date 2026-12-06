@@ -16,16 +16,19 @@ The uploaded `allen.zip` contains complete ebuild source and package metadata fo
 
 The archive includes their ebuilds and Manifests; PyVista also has `metadata.xml`.
 
-A check of the current Gentoo repository tree on 2026-12-06 found no corresponding upstream package directories for these three atoms. Retain them as locally maintained packages in `romycore`; do not remove them on the assumption that Gentoo provides them.
+A check of the Gentoo repository tree on 2026-12-06 found no corresponding upstream package directories for these three atoms. Retain them as locally maintained packages in `romycore`; do not remove them on the assumption that Gentoo provides them.
 
-## Other observed cache entries
+Their future use is not yet decided. Romy's manager now handles model lifecycle and related orchestration, so some of the earlier Python pipeline support may no longer be needed in the same way. Keep the ebuilds available in the overlay without implying that every package is a required runtime dependency or must be installed by default.
 
-The archive also contains Portage md5-cache records for:
+## Historical experiments represented only by cache records
 
-- `media-gfx/dreamzincolor-0.1.0`
-- `app-misc/romy-ai-1.0.0`
+The archive contains Portage md5-cache records for the following names, but no corresponding actual ebuilds, Manifests, or support files:
 
-However, the archive contains no corresponding package directories, ebuilds, Manifests, or supporting files for those two atoms. These are cache-only remnants in this archive, not importable package sources. Recover their original ebuilds from another source before adding them to the repository.
+- `media-gfx/dreamzincolor` — an earlier name/software experiment that has since been abandoned.
+- `app-misc/romy-ai` — an earlier attempt at the project, superseded by the present backend work.
+- `frag-ai` — another earlier attempt, which did not approach the maturity of the current Romy backend.
+
+These are historical project context only. They are not active packages, missing ebuilds to recover, or candidates for import into the current overlay. The current Romy backend has progressed substantially beyond those earlier experiments.
 
 ## Import rule
 
