@@ -14,6 +14,8 @@ This directory preserves important context that is easy to lose between developm
 - [Python/PyVista pipeline dependencies](PYVISTA-PIPELINE-DEPENDENCIES.md) — locally maintained `scooby`, `pyvista`, and `pyvista-validation` packages and their uncertain future use.
 - [Retired experiments](RETIRED-EXPERIMENTS.md) — DreamzInColor, Romy-AI, and Frag-AI history; explicitly separates retired names from current package scope.
 
+- [Knowledge, learning, and think architecture](KNOWLEDGE-LEARNING-THINK-ARCHITECTURE.md) — proposed `romy-know`, `romy-learn`, `romy-think`, the 0.5B-class context-management worker, and the RAM/SSD/HDD context lifecycle.
+
 ## ZN2 runtime and shared storage
 
 - [ZN2 Ollama state](ZN2-OLLAMA-STATE.md) — managed production endpoints, external test endpoint boundary, the directory-inode provider lock, test limits, and legacy-store migration status.
