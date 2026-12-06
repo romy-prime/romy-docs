@@ -129,6 +129,21 @@ Verified GitHub main-branch heads on 2026-12-06:
 The three-repository migration now has the complete v12.5 application source in `romy`, the Gentoo overlay in `romycore`, and historical snapshots/patches committed to the relevant repositories. The next technical milestone is still the live `romy-9999` application ebuild and aggregate `romy-meta-9999` ebuild, followed by full Portage validation and the development-machine workflow verification.
 
 
+
+## Gentoo build-target configuration snapshot
+
+The `romycore` repository now has a dedicated target-configuration area:
+
+- `targets/README.md` indexes target-specific build environments.
+- `targets/gentoo/README.md` reserves `targets/gentoo/` for the complete contents of the ZN2 `/etc/portage/` configuration tree.
+
+The intent is to preserve the known-working Portage configuration used for Romy builds: `make.conf`, package USE cells, accepted keywords, package environment overrides, repository configuration, compiler flags, and other project-relevant Portage files, preserving their directory structure.
+
+The README files are committed, but the actual ZN2 `/etc/portage` files have **not yet been copied** into the repository. The owner will populate the target directory from the development machine after pulling the new `romycore/main` commits.
+
+Because `romycore` is public, review the captured files before committing for credentials, tokens, private URLs, passwords, signing keys, or unrelated secrets. Preserve effective build settings while keeping secret values outside Git. The target snapshot is a machine-specific reference; it is not a portable default and must not be automatically installed onto other Gentoo systems.
+
+
 ## Active Gentoo patch locations and ownership
 
 The maintained patch files belong beside the ebuilds that apply them in `romycore`. The separate `archive/` tree is for historical snapshots and alternate patch revisions; it is not the active patch source.
