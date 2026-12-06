@@ -78,29 +78,23 @@ The Ollama directory-inode provider patch itself was successfully built and test
 
 Do not conflate that earlier patch/build validation with a completed build test of the new `sci-ml/romy-ollama` atom or the virtual packages. Validate those package-resolution and build details before considering the overlay migration fully proven on the machine.
 
-## v12.5 source reconciliation and import preparation
+## v12.5 source import — committed
 
-The v12.5 source archive has been reconciled for import into `romy`. The prepared source tree contains 105 files, including the application code, tests, OpenAPI contract, software-owned documentation, Gentoo patch material, and systemd packaging files. The three prebuilt executables from the archive were excluded so target machines build their own binaries.
+The complete v12.5 application source is now committed and pushed to `romy-prime/romy` on `main`.
 
-Source documentation reconciliation completed:
+- Commit: `9ed38a4a40b8708487acaa16c5c448bc8f4275db`
+- Message: `Import Romy v12.5 application source`
+- 105 files changed; 16,553 insertions and 2 deletions.
+- The uploaded archive's three prebuilt executables were excluded; the Gentoo target builds binaries from source.
+- The local development checkout was cloned from GitHub, imported using the guarded script, configured with the owner's Git author identity, authenticated through GitHub CLI, then committed and pushed.
+- On ZN2, `go test ./...` passed and `go vet ./...` completed successfully before the commit.
+- GitHub commit and repository metadata were fetched after the push, confirming the commit exists on the repository.
 
-- `CHANGELOG-v12.5.md`, `UPDATE-v12.5.md`, `docs/ollama-store-migration.md`, `docs/model-storage-architecture.md`, `docs/zn2-runtime-migration.md`, `docs/build-status.md`, `docs/architecture-status.md`, and `packaging/gentoo/OLLAMA-MODEL-STORE-LOCK.md` now describe the current directory-inode `flock-directory-v1` behavior and distinguish the older `flock-v1` marker as compatibility-only.
-- Packaging references now point to `romycore/sci-ml/romy-ollama` and its ebuild-managed patch instead of the retired local `allen` overlay path.
-- The tested provider patch in the source tree has SHA-256 `9e7b2db4b107a672cf0e81f3807bab6d8cd08a38eab41c827a14a1cabee65547`, matching the tested patch copy.
-- A `.gitignore` excludes locally built Go executables and common editor artifacts.
+### Remaining import/package verification
 
-Validation on the prepared source tree:
-
-- `go test ./...` passed.
-- `go vet ./...` passed.
-- `romy-core`, `romyctl`, and `romy-store-migrate` each built successfully from source.
-- The import helper was smoke-tested against a clean clone-shaped checkout. It checks the repository origin and refuses to overwrite a dirty working tree; it does not stage, commit, or push.
-
-**GitHub import status:** the full application source has not yet been committed to `romy-prime/romy`; its `main` branch still contains only the initial README. The prepared import tree must be copied into a clean checkout and committed/pushed from the development machine before the source-import milestone is complete.
-
-Keep this source documentation with the software in `romy`. The online docs repository should link to and supplement it, not replace it.
-
-
+- Confirm the source branch and local checkout remain synchronized after the push (the user-provided terminal output shows successful push to `origin/main`).
+- The source-tree Ollama patch file and `romycore` patch file report the same Git blob SHA in the repository tree. A separate content fetch for SHA-256 re-verification could not be completed in this session, so do not claim that the current repository patch bytes were independently re-hashed here. The previously recorded tested patch SHA-256 remains `9e7b2db4b107a672cf0e81f3807bab6d8cd08a38eab41c827a14a1cabee65547`; retain verification of the actual patch bytes as part of packaging validation.
+- The application source import milestone is complete. The complete application ebuilds (`romy-9999` and `romy-meta-9999`) remain planned work in `romycore`.
 
 ## Complete Romy application packages planned for `romycore`
 
