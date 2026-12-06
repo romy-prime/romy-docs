@@ -5,12 +5,14 @@ This directory preserves important context that is easy to lose between developm
 ## Current baseline and repository state
 
 - [Project baseline](PROJECT-BASELINE.md) — the three-repository split, package identity rules, virtual-provider model, original `setpkg` status, and runtime architecture.
-- [Repository import status](REPOSITORY-IMPORT-STATUS.md) — exact current GitHub repository state, imported overlay inventory, validation boundaries, and source-document reconciliation still needed before the `romy` source import.
+- [Repository import status](REPOSITORY-IMPORT-STATUS.md) — current GitHub state, imported overlay inventory, validation boundaries, and source-document reconciliation still needed before the `romy` source import.
 
 ## Gentoo packaging references
 
-- [Gentoo package alternatives](GENTOO-PACKAGE-ALTERNATIVES.md) — the Wine virtual, eselect-wine variant selection, and eselect-repository management examples.
-- [Python/PyVista pipeline dependencies](PYVISTA-PIPELINE-DEPENDENCIES.md) — locally maintained `scooby`, `pyvista`, and `pyvista-validation` packages; historical abandoned experiments are explicitly separated from active packages.
+- [Provider and eselect pattern](GENTOO-PROVIDER-AND-ESELECT-PATTERN.md) — the agreed Wine virtual / eselect distinction, repository management, Romy package identities, GGML subslot guidance, live ebuild intent, and `setpkg` preservation.
+- [Gentoo package alternatives](GENTOO-PACKAGE-ALTERNATIVES.md) — detailed references to the Gentoo Wine virtual, `eselect-wine`, and `eselect-repository` examples.
+- [Python/PyVista pipeline dependencies](PYVISTA-PIPELINE-DEPENDENCIES.md) — locally maintained `scooby`, `pyvista`, and `pyvista-validation` packages and their uncertain future use.
+- [Retired experiments](RETIRED-EXPERIMENTS.md) — DreamzInColor, Romy-AI, and Frag-AI history; explicitly separates retired names from current package scope.
 
 ## ZN2 runtime and shared storage
 
