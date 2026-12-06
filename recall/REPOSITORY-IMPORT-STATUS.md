@@ -130,6 +130,17 @@ The three-repository migration now has the complete v12.5 application source in 
 
 
 
+
+## Gentoo target validation status — development phase
+
+The `romycore/targets/gentoo/` record is explicitly a development/test target at this stage.
+
+The owner confirms that there are currently no package-signing keys and no package-signing workflow configured for this environment. Builds made during this phase are experimental test artifacts; they are not being treated as normal/release packages or as a trusted binary-package distribution.
+
+The current `/etc/portage` capture is useful as a record of the working development settings, but it is not yet the final supported/reproducibility baseline. The owner intends to complete the Romy package build in a clean Gentoo Stage 3 chroot first, then commit the validated target configuration and associated changes together as a coherent change set.
+
+Do not add or imply package signing at this phase. Do not label current local builds as release-ready. The Stage 3 chroot result is the next validation gate for confirming the build can be reconstructed independently of the configured development workstation.
+
 ## Gentoo build-target configuration snapshot
 
 The `romycore` repository now has a dedicated target-configuration area:
