@@ -96,6 +96,38 @@ The complete v12.5 application source is now committed and pushed to `romy-prime
 - The source-tree Ollama patch file and `romycore` patch file report the same Git blob SHA in the repository tree. A separate content fetch for SHA-256 re-verification could not be completed in this session, so do not claim that the current repository patch bytes were independently re-hashed here. The previously recorded tested patch SHA-256 remains `9e7b2db4b107a672cf0e81f3807bab6d8cd08a38eab41c827a14a1cabee65547`; retain verification of the actual patch bytes as part of packaging validation.
 - The application source import milestone is complete. The complete application ebuilds (`romy-9999` and `romy-meta-9999`) remain planned work in `romycore`.
 
+
+## Historical development archive import — completed
+
+The historical archive import was run on ZN2 from `~/Downloads/import-romy-history.sh`. The script's full terminal output confirmed successful commits and pushes to both public repositories, final byte-for-byte comparisons against every Downloads original, and removal of those originals only after both pushes had succeeded.
+
+Verified GitHub main-branch heads on 2026-12-06:
+
+- `romy-prime/romy`: `3086787356c0caaa350803705d046d0dc8e2d1c9` — [Archive historical Romy source snapshots](https://github.com/romy-prime/romy/commit/3086787356c0caaa350803705d046d0dc8e2d1c9).
+- `romy-prime/romycore`: `c4d26ce0d231f70f1dace85ffa3acf03913951a4` — [Archive historical Romycore packaging sources](https://github.com/romy-prime/romycore/commit/c4d26ce0d231f70f1dace85ffa3acf03913951a4).
+
+### Archived in `romy`
+
+- `archive/source-snapshots/`: 17 `romy-backend-foundation*.zip` version snapshots (base, v3–v12.5 including v11.1) and `romy-v12-shared-store-router-update.zip`.
+- `archive/import-bundles/`: `romy-v12.5-source-import.tar.gz` and its original `romy-v12.5-source-import.SHA256SUMS` manifest.
+- Each directory includes a README inventory and SHA-256 manifest.
+
+### Archived in `romycore`
+
+- `archive/overlay-snapshots/`: `ggml-allen-backend-dl-overlay.zip`, `ollama-0.40.18-allen-baseline.tar.gz`, and `romy-ollama-modelstore-lock.tar.gz`.
+- `archive/provider-patches/`: seven historical patch files covering the Ollama model-store lock, Gentoo context fixes (including alternate revisions), ebuild integration, directory-inode migration locking, marker compatibility, and v12.5 validation documentation.
+- Each directory includes a README inventory and SHA-256 manifest.
+
+### Preservation and boundaries
+
+- Archive payloads were copied without unpacking or recompression.
+- Terminal output records successful byte comparisons of every archived copy against its original Downloads file before cleanup.
+- Both Git pushes completed successfully before the script removed the original Downloads copies.
+- The historical archives are for provenance and look-back only. They are not active build inputs and do not supersede the current application tree, current ebuilds, or current packaging documentation.
+- The script's detected inventory did not include an `allen.zip` or `allen-overlay.zip`; do not claim either was archived in this run.
+
+The three-repository migration now has the complete v12.5 application source in `romy`, the Gentoo overlay in `romycore`, and historical snapshots/patches committed to the relevant repositories. The next technical milestone is still the live `romy-9999` application ebuild and aggregate `romy-meta-9999` ebuild, followed by full Portage validation and the development-machine workflow verification.
+
 ## Complete Romy application packages planned for `romycore`
 
 After the complete application source has been imported into `romy` and reconciled, the next packaging milestone is to make the complete Romy application installable through `romycore`. The overlay should not stop at packaging its underlying providers.
