@@ -119,3 +119,12 @@ A failed summary or indexing job must not delete its source data. A failed tier 
 - Which classes of change require user confirmation and which may be automatically applied under deterministic rules.
 
 This document records the proposed direction only. Do not treat these elements as implemented or validated until they are designed, built, and tested.
+
+
+### Linux RAM-backed storage note
+
+For the initial Linux implementation, prefer a size-limited `tmpfs` mount over `ramfs` as the default hot-tier filesystem. The kernel documentation explains that `tmpfs` supports configurable size limits and may use swap, while `ramfs` has no configurable size limit and does not use swap. A block RAM disk such as `brd` (`/dev/ram*`) is a different mechanism: it is a fixed-size block device initialized at boot and does not swap.
+
+The proposed 4 GB value is a maximum working-tier capacity, not 4 GB permanently reserved at boot. Actual RAM pressure, swap policy, memory available to inference, and the machine's memory budget must be considered before setting it. The final choice should be confirmed against the ZN2 kernel/configuration and workload.
+
+Reference: [Linux kernel tmpfs documentation](https://www.kernel.org/doc/html/latest/filesystems/tmpfs.html).
