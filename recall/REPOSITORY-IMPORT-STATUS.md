@@ -1,0 +1,90 @@
+# Repository and overlay import status
+
+**Status date:** 2026-12-06  
+**Current application source baseline:** Romy v12.5
+
+This is the continuity record for the first separation/import of the Romy repositories. Treat the status below as a dated snapshot, not a claim that every package has passed a fresh Portage build.
+
+## GitHub repositories
+
+### `romy-prime/romy` — application source
+
+The repository currently contains only its initial `README.md` on `main`. The v12.5 source archive has been uploaded and extracted for preparation, but the full Go source tree has not yet been committed to this repository.
+
+When populating it, retain the source tree's own `docs/`, changelogs, `UPDATE-v12.5.md`, `api/openapi.yaml`, command documentation, tests, and `packaging/` material. These are part of the software source and its shipped/developer documentation. Do not move them out to `romy-docs`.
+
+### `romy-prime/romycore` — Gentoo overlay
+
+The overlay import is committed to `main`.
+
+**Recorded main commit:** `37eb2c1c4f0f211884fac45bd5b7ed7d2428d2a2`  
+**Commit message:** `Import Romy Gentoo overlay and virtual providers`
+
+The committed tree contains:
+
+- Portage repository metadata: `metadata/layout.conf` with `masters = gentoo` and `auto-sync = false`, plus `profiles/repo_name` set to `romycore`.
+- `app-portage/setpkg` with versions 1.0.0 and 1.1.0, the original Python utility, and bash completion.
+- `dev-python/scooby-0.10.0`, `dev-python/pyvista-0.49.3`, and `dev-python/pyvista-validation-0.5.0`.
+- `sci-ml/romy-ggml` versions 1.0.0, 1.1.1, and 9999, with the LLVM 23 BF16 compatibility patch.
+- `sci-ml/romy-ollama-0.40.18`, with the tested directory-inode provider-lock patch, upstream compatibility patches, OpenRC/systemd service files, and conf.d.
+- `virtual/ggml` versions 1.0.0, 1.1.1, and 9999.
+- `virtual/ollama` version 0-r1.
+- `.gitignore` rules excluding generated Portage metadata cache, distfiles, and binary packages.
+
+The custom package atoms remain distinct from upstream package atoms. The custom provider ebuilds retain upstream source names and installed runtime interfaces.
+
+### `romy-prime/romy-docs` — online docs and recall
+
+This repository contains online project documentation and the durable `recall/` folder. It does not replace any documentation in `romy` and is not a runtime dependency. No documentation-site generator or publishing system has been selected yet.
+
+## Gentoo package and virtual design in `romycore`
+
+### GGML
+
+- Custom provider: `sci-ml/romy-ggml`.
+- Upstream provider: `sci-ml/ggml`, inherited from the Gentoo master repository.
+- Release ebuilds retained: 1.0.0 and 1.1.1.
+- Live ebuild retained: 9999, tracking the upstream GGML Git repository. The owner confirmed this was the current version they were using; retain it rather than removing it simply because release ebuilds also exist.
+- Romy uses backend-loadable shared libraries and supports the configured CPU, CUDA, OpenCL, OpenMP, ROCm, Vulkan, and BLAS build choices in the ebuild.
+- The custom provider conflicts with the upstream provider because they install the same GGML library interface.
+
+The versioned `virtual/ggml` ebuilds express an OR between the matching Romy provider and matching upstream provider, with matching ABI subslot and relevant USE-flag forwarding. The live `virtual/ggml-9999` currently selects the Romy live ebuild only.
+
+### Ollama
+
+- Custom provider: `sci-ml/romy-ollama-0.40.18`.
+- Upstream provider: `sci-ml/ollama`, inherited from the Gentoo master repository.
+- The custom ebuild uses the upstream Ollama source and distfile names, keeps `/usr/bin/ollama`, keeps the `ollama` service names, and uses the existing `ollama` user/group.
+- The custom provider depends on `virtual/ggml` and conflicts with the upstream Ollama package because the runtime files and service interface collide.
+- `virtual/ollama` expresses the OR between Romy's provider and Gentoo's upstream provider.
+
+### Why use both custom atoms and virtuals
+
+The custom atom identifies the Romy-maintained build. The virtual atom is the dependency-level capability that allows consumers to accept either the Romy build or the upstream build. These are separate roles, following the Gentoo `virtual/wine` pattern the owner supplied.
+
+The Wine example also illustrates a separate optional concern: `eselect-wine` chooses an active installed Wine variant. That does not make an eselect selector necessary for Romy now. `eselect-repository` is different again; it manages Portage repository configuration. Romy should use Gentoo's existing `eselect repository` support to enable `romycore`.
+
+## Items retained but not yet fully evaluated
+
+- `app-portage/setpkg` is an original utility; do not rename it to `romy-setpkg`. The owner reports errors in the current implementation. Preserve it unchanged for now; a possible Rust or C redesign is separate future work.
+- The three Python/PyVista support ebuilds are retained because they were needed in earlier pipeline work. Their future necessity is uncertain now that Romy's manager handles model lifecycle. Do not imply that they are mandatory runtime dependencies or that all must be installed.
+- DreamzInColor and romy-ai appear in the archive only as old Portage metadata-cache records; the ebuilds and package files are absent. Frag-AI is an earlier abandoned attempt described by the owner, not a package in the archive. These are historical context, not active packages to restore.
+
+## Validation boundary
+
+The imported `romycore` tree is committed, but the renamed package atoms and virtual-provider resolver relationships have not yet been verified by a fresh Portage pretend/build cycle from this new repository.
+
+The Ollama directory-inode provider patch itself was successfully built and tested against Gentoo Ollama 0.40.18 before the package was renamed. The old `allen` ebuild included the tested patch and produced a Portage binary package. The runtime lock checks on the three managed endpoints passed as described in `ZN2-OLLAMA-STATE.md`.
+
+Do not conflate that earlier patch/build validation with a completed build test of the new `sci-ml/romy-ollama` atom or the virtual packages. Validate those package-resolution and build details before considering the overlay migration fully proven on the machine.
+
+## Reconcile source documentation before the first `romy` commit
+
+The prepared v12.5 source tree contains the implementation changes and documentation, but some packaging narrative still reflects an earlier point in the work. Before committing it to `romy`, reconcile at least:
+
+- `CHANGELOG-v12.5.md` has older `flock-v1` marker wording alongside later `flock-directory-v1` results, and older statements that ebuild integration is still pending.
+- `UPDATE-v12.5.md` still describes integration into the old `/var/db/repos/allen` Ollama ebuild as pending.
+- `docs/ollama-store-migration.md` and `packaging/gentoo/OLLAMA-MODEL-STORE-LOCK.md` contain older statements that the provider patch still needs to be integrated into `allen`.
+- The current Gentoo packaging identity is now `sci-ml/romy-ollama` and `sci-ml/romy-ggml`, with `virtual/ollama` and `virtual/ggml` provider interfaces. Update packaging docs accordingly without removing the historical fact that the patch was initially tested through `/etc/portage/patches`.
+
+Keep this source documentation with the software in `romy`. The online docs repository should link to and supplement it, not replace it.
