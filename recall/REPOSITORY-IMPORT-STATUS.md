@@ -128,6 +128,30 @@ Verified GitHub main-branch heads on 2026-12-06:
 
 The three-repository migration now has the complete v12.5 application source in `romy`, the Gentoo overlay in `romycore`, and historical snapshots/patches committed to the relevant repositories. The next technical milestone is still the live `romy-9999` application ebuild and aggregate `romy-meta-9999` ebuild, followed by full Portage validation and the development-machine workflow verification.
 
+
+## Active Gentoo patch locations and ownership
+
+The maintained patch files belong beside the ebuilds that apply them in `romycore`. The separate `archive/` tree is for historical snapshots and alternate patch revisions; it is not the active patch source.
+
+### GGML
+
+- Ebuilds: `sci-ml/romy-ggml/romy-ggml-1.0.0.ebuild`, `romy-ggml-1.1.1.ebuild`, and `romy-ggml-9999.ebuild`.
+- Active patch file: `sci-ml/romy-ggml/files/ggml-0.28.0-llvm-23.patch`.
+- The two release ebuilds include this file in `PATCHES`.
+- The live `9999` ebuild checks whether the upstream CUDA MMA source still contains the old `__bf16` vector aliases and applies the compatibility patch only while that source signature remains present. This avoids blindly applying a release-specific patch to a moving upstream checkout.
+- The patch addresses the LLVM 23 AMDGPU BF16 vector operand compatibility issue. The independent backend build choices and loadable-backend configuration are expressed in the ebuild's CMake arguments.
+
+### Ollama
+
+- Ebuild: `sci-ml/romy-ollama/romy-ollama-0.40.18.ebuild`.
+- Active patches beside it:
+  - `sci-ml/romy-ollama/files/ollama-0.31.1-ggml.patch`
+  - `sci-ml/romy-ollama/files/ollama-0.34.2-cmake.patch`
+  - `sci-ml/romy-ollama/files/100-romy-modelstore-lock.patch`
+- The ebuild includes all three in its `PATCHES` array. The first two are retained compatibility/build adjustments; the third adds the directory-inode shared model-store locking implementation and its provider marker.
+
+Historical copies and alternate revisions remain under `romycore/archive/provider-patches/`; original overlay/provider archives remain under `romycore/archive/overlay-snapshots/`. Do not replace the active package `files/` patches with archived variants without reviewing and validating the change. Ebuild source and active patch wiring in `romycore` are authoritative for Gentoo packaging.
+
 ## Complete Romy application packages planned for `romycore`
 
 After the complete application source has been imported into `romy` and reconciled, the next packaging milestone is to make the complete Romy application installable through `romycore`. The overlay should not stop at packaging its underlying providers.
