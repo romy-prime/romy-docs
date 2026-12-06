@@ -88,3 +88,27 @@ The prepared v12.5 source tree contains the implementation changes and documenta
 - The current Gentoo packaging identity is now `sci-ml/romy-ollama` and `sci-ml/romy-ggml`, with `virtual/ollama` and `virtual/ggml` provider interfaces. Update packaging docs accordingly without removing the historical fact that the patch was initially tested through `/etc/portage/patches`.
 
 Keep this source documentation with the software in `romy`. The online docs repository should link to and supplement it, not replace it.
+
+
+## Migration objective and development-machine cutover
+
+The purpose of this repository-separation work is to make the three GitHub repositories the authoritative project sources, then switch the Gentoo development machine to work from those repositories. This is the planned workflow, not a later optional cleanup or a separate roadmap exercise.
+
+The intended sequence is:
+
+1. **Populate and reconcile the repositories.** Put the complete Romy application source and its software-owned documentation in `romy`; keep the Gentoo overlay and packaging in `romycore`; keep online guides and durable project recall in `romy-docs`.
+2. **Validate repository contents and boundaries.** Confirm the application source import is complete, source documentation agrees with the current implementation and package identities, and the overlay's package/virtual relationships and patches are checked. Record what has and has not been validated.
+3. **Prepare the development-machine cutover.** Identify the current local working trees and any local-only changes; preserve or commit needed work before changing the machine's working source. Do not overwrite or discard local changes as part of the switch.
+4. **Switch the development machine to repository checkouts.** Configure the machine to pull/update from the three GitHub repositories according to their distinct responsibilities. Development then proceeds against those checkouts, with changes committed and pushed to the appropriate repository.
+5. **Verify the new workflow.** Confirm the machine is using the intended repository remotes and branches, that the working trees are clean or have explicitly understood local changes, and that normal build/test/package workflows operate from the repository checkouts.
+
+Until those steps are complete, the local development environment and repository imports must be treated as a migration in progress. Do not describe the machine as having switched over merely because the repositories exist on GitHub.
+
+The intended authority model after cutover is:
+
+- `romy`: authoritative application source and software-owned documentation.
+- `romycore`: authoritative Gentoo overlay and package integration.
+- `romy-docs`: authoritative online documentation and durable project decisions/recall.
+- Gentoo development machine: active working environment that checks out, builds, tests, and contributes changes to those repositories; it is not an independent competing source of truth.
+
+This cutover is a controlled source-of-truth transition. Preserve local-only work, use explicit Git remotes/branches, and verify before any pull, reset, checkout, or other operation that could replace local files.
