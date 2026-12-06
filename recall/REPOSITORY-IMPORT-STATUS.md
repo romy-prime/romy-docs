@@ -78,14 +78,25 @@ The Ollama directory-inode provider patch itself was successfully built and test
 
 Do not conflate that earlier patch/build validation with a completed build test of the new `sci-ml/romy-ollama` atom or the virtual packages. Validate those package-resolution and build details before considering the overlay migration fully proven on the machine.
 
-## Reconcile source documentation before the first `romy` commit
+## v12.5 source reconciliation and import preparation
 
-The prepared v12.5 source tree contains the implementation changes and documentation, but some packaging narrative still reflects an earlier point in the work. Before committing it to `romy`, reconcile at least:
+The v12.5 source archive has been reconciled for import into `romy`. The prepared source tree contains 105 files, including the application code, tests, OpenAPI contract, software-owned documentation, Gentoo patch material, and systemd packaging files. The three prebuilt executables from the archive were excluded so target machines build their own binaries.
 
-- `CHANGELOG-v12.5.md` has older `flock-v1` marker wording alongside later `flock-directory-v1` results, and older statements that ebuild integration is still pending.
-- `UPDATE-v12.5.md` still describes integration into the old `/var/db/repos/allen` Ollama ebuild as pending.
-- `docs/ollama-store-migration.md` and `packaging/gentoo/OLLAMA-MODEL-STORE-LOCK.md` contain older statements that the provider patch still needs to be integrated into `allen`.
-- The current Gentoo packaging identity is now `sci-ml/romy-ollama` and `sci-ml/romy-ggml`, with `virtual/ollama` and `virtual/ggml` provider interfaces. Update packaging docs accordingly without removing the historical fact that the patch was initially tested through `/etc/portage/patches`.
+Source documentation reconciliation completed:
+
+- `CHANGELOG-v12.5.md`, `UPDATE-v12.5.md`, `docs/ollama-store-migration.md`, `docs/model-storage-architecture.md`, `docs/zn2-runtime-migration.md`, `docs/build-status.md`, `docs/architecture-status.md`, and `packaging/gentoo/OLLAMA-MODEL-STORE-LOCK.md` now describe the current directory-inode `flock-directory-v1` behavior and distinguish the older `flock-v1` marker as compatibility-only.
+- Packaging references now point to `romycore/sci-ml/romy-ollama` and its ebuild-managed patch instead of the retired local `allen` overlay path.
+- The tested provider patch in the source tree has SHA-256 `9e7b2db4b107a672cf0e81f3807bab6d8cd08a38eab41c827a14a1cabee65547`, matching the tested patch copy.
+- A `.gitignore` excludes locally built Go executables and common editor artifacts.
+
+Validation on the prepared source tree:
+
+- `go test ./...` passed.
+- `go vet ./...` passed.
+- `romy-core`, `romyctl`, and `romy-store-migrate` each built successfully from source.
+- The import helper was smoke-tested against a clean clone-shaped checkout. It checks the repository origin and refuses to overwrite a dirty working tree; it does not stage, commit, or push.
+
+**GitHub import status:** the full application source has not yet been committed to `romy-prime/romy`; its `main` branch still contains only the initial README. The prepared import tree must be copied into a clean checkout and committed/pushed from the development machine before the source-import milestone is complete.
 
 Keep this source documentation with the software in `romy`. The online docs repository should link to and supplement it, not replace it.
 
