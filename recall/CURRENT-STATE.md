@@ -24,7 +24,7 @@ The three repositories remain separate authorities:
 |---|---|---|---|---|---|
 | `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61` |
 | `romy-prime/romycore` | Gentoo overlay, ebuilds, Manifests, patches, profiles, virtuals and Portage metadata | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No separate active branch recorded | — |
-| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `f3c512a655323e00f8142cd6e759866c114c1cc3` | `main` | `f3c512a655323e00f8142cd6e759866c114c1cc3` |
+| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `6490880505852996638c221c80689bb740b14380` | `main` | `6490880505852996638c221c80689bb740b14380` |
 
 These are GitHub refs checked on 2026-12-07. Always re-check branch heads before resuming; this table is a snapshot and must not be treated as permanently current.
 
@@ -38,7 +38,7 @@ These are GitHub refs checked on 2026-12-07. Always re-check branch heads before
 
 - Re-read the startup bootstrap, controlled owner directives, recall index and this current-state record from `romy-prime/romy-docs/main`.
 - Re-checked the live GitHub default-branch HEADs: `romy` main `3086787356c0caaa350803705d046d0dc8e2d1c9`; `romycore` main `398750db244bfdf86ac14f771dda1a3a3d45f204`; `romy-docs` main `e6525154d007c3e0455d6d2059e9f30f790e03d9`.
-- Re-checked the active `romy` branch: `feature/connector-api-foundation` at `6c136601e7d3304982fbdb0006ae2ae564808d71`. The earlier native-interface foundation branch remains at `43e111f66bc0ef60c016187a3b27ac4877c02167`.
+- Re-checked the active `romy` branch: `feature/connector-api-foundation` at `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`. The earlier native-interface foundation branch remains at `43e111f66bc0ef60c016187a3b27ac4877c02167`.
 - Re-read the application governance, README, architecture status, connector handoff and ecosystem scope on the active branch, plus the `romycore` README. The active task and its owner-approved sequence remain unchanged.
 - No application or packaging source was modified in this closeout. No build or tests were run; no new implementation validation is claimed.
 - Local checkout status, dirty state, worktree isolation and synchronization remain **not verified**. GitHub inspection does not establish local machine state.
@@ -55,6 +55,20 @@ The owner reconfirmed the distinct product and repository naming:
 The following application-source documentation was aligned on `feature/connector-api-foundation`: `README.md`, `docs/project-governance.md`, `docs/architecture-status.md`, `docs/manager-architecture.md`, `manager/README.md`, `docs/manager-api-map.md` and `docs/connector-api-foundation.md`. Latest observed source-branch commit: `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`. These were documentation-only changes; no application code, Gentoo packaging or tests were changed/run.
 
 `recall/PROJECT-BASELINE.md` was updated to state the product component names and distinguish them from repository names. The controlled `recall/PROJECT-DIRECTIVES.md` still contains older standalone Manager/Studio product wording. It has not been edited because it is an owner-controlled directive file; explicit authorization to update that exact file is still required before the recall bootstrap and source docs can be fully consistent.
+
+## Product component and repository naming correction — 2026-12-07
+
+The owner explicitly authorized correction of the controlled rulebook after identifying the conflicting product definitions. `recall/PROJECT-DIRECTIVES.md` was updated and verified from GitHub at blob `5b0aefb9c64e1c78c233523b3eb236cd594f44b0`; commit: `6490880505852996638c221c80689bb740b14380`.
+
+The rulebook now records RomyCore as the local system application/system-services manager and controller with its native system interface; Romy-Face as the browser interface; and Romy-Know, Romy-Think, Romy-Learn and Romy-Speak as distinct components. It explicitly separates those product names from GitHub repository names:
+
+- `romy` — application source only.
+- `romycore` — Gentoo overlay and application packaging.
+- `romy-docs` — project documentation and durable recall.
+
+The source-side component naming and documentation were aligned on `romy` branch `feature/connector-api-foundation`, latest observed commit `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`. The online baseline record was updated at `romy-docs` commit `f3c512a655323e00f8142cd6e759866c114c1cc3` (blob `b8ac6238d0c0632b231ef82f89f5424ea2da5e0f`). This current-state record is being updated to capture the completed reconciliation.
+
+All changes in this alignment pass were documentation-only. No application source code, Gentoo packaging, local machine state or tests were changed/run. Local checkout synchronization and worktree isolation remain unverified.
 
 ## Connector work position
 
@@ -91,7 +105,7 @@ Treat these as **documented implementation claims to verify against the live bra
 
 The controlled owner directives now include these explicit working rules (see
 `PROJECT-DIRECTIVES.md`, section 3, items 10–12; current blob SHA
-`6e52ca630593fc7b8872e9d0d16f966d34b15d17`):
+`5b0aefb9c64e1c78c233523b3eb236cd594f44b0`):
 
 - Terminal-first file changes: do not send the owner searching for files or
   editing them manually; provide complete, ready-to-run terminal commands
