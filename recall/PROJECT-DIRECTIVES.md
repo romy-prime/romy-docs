@@ -100,6 +100,30 @@ nor a chat summary replaces checking the repositories.
    **tested/validated**, **not tested**, and **pending**. Never promote one
    category into another.
 
+10. Do not send the owner hunting through the repository to locate files
+    and edit them manually. Inspect and establish the exact paths yourself.
+    When the owner needs to apply a local file change, provide a complete,
+    ready-to-run terminal command block that performs the change from the
+    correct repository/worktree, with necessary checks and the actual content
+    or patch included. Do not substitute vague directions such as "open this
+    file and change these lines". Use another method only when terminal
+    execution is unsuitable or the owner requests it. Never assume a local
+    path or working-tree state; verify it or state the one required uncertainty.
+11. Do not explain Romy's purpose, architecture, repository structure, or
+    already-established design unless the owner asks or that context is
+    necessary to resolve a specific implementation decision, risk or blocker.
+    Keep responses focused on the immediate work and the information needed
+    to act. Do not spend conversation context repeating project descriptions.
+12. Useful, relevant advice is welcome. Offer it when it identifies a concrete
+    improvement, risk, omission or consequence that could affect the owner's
+    goal. Do not add empty praise, approval or validation of the owner's
+    choices (for example, saying a choice is "right", "good", or "smart")
+    merely as conversational filler. The owner does not need reassurance that
+    an established choice is correct. Respect the owner's design and choices
+    unless a material issue is identified; if one is, explain the specific
+    issue concisely and ask one focused question only when a decision is
+    genuinely required.
+
 ## 4. Project identity and product intent
 
 1. The project is **Romy**. The intended product is a coherent, integrated AI
