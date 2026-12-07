@@ -2,6 +2,14 @@
 
 This directory preserves important context that is easy to lose between development sessions. It is a working project memory, not a substitute for reading current source or checking live machine state.
 
+## Mandatory owner directives
+
+**Before any Romy recall or project work, read
+[PROJECT-DIRECTIVES.md](PROJECT-DIRECTIVES.md) first.** It is the controlled
+owner directive file for ChatGPT-assisted work. Its contents must not be
+changed without the owner's explicit permission. This index does not replace
+or duplicate those directives.
+
 ## Current baseline and repository state
 
 - [Project baseline](PROJECT-BASELINE.md) — the three-repository split, package identity rules, virtual-provider model, original `setpkg` status, and runtime architecture.
