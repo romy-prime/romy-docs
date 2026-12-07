@@ -65,6 +65,25 @@ Treat these as **documented implementation claims to verify against the live bra
    - centralize native endpoint mappings, access and translation in the endpoint registry.
 5. Record actual commands, test results, failures and limitations here only after they are observed. Keep source implementation status separate from validation status.
 
+## Owner communication directives — 2026-12-07
+
+The controlled owner directives now include these explicit working rules (see
+`PROJECT-DIRECTIVES.md`, section 3, items 10–12; current blob SHA
+`6e52ca630593fc7b8872e9d0d16f966d34b15d17`):
+
+- Terminal-first file changes: do not send the owner searching for files or
+  editing them manually; provide complete, ready-to-run terminal commands
+  with the actual changes and checks included, unless terminal execution is
+  unsuitable or the owner requests another method.
+- Do not explain Romy's project purpose, architecture or settled design unless
+  asked or the context is necessary to resolve a concrete decision, risk or
+  blocker.
+- Give useful, specific advice when it matters, but omit empty praise or
+  validation of the owner's choices. Respect established decisions and flag
+  only concrete issues that could affect the goal.
+
+These are owner-authorized directives, not assistant suggestions.
+
 ## Session closeout
 
 The owner's phrase **“good night”** is the session closeout trigger defined in `CHATGPT-START-HERE.md`. On that trigger, finish the already-authorized in-progress action, refresh this record against all three live repositories, record only verified results, update relevant recall records/index entries, and commit the resulting recall/status documentation changes to `romy-docs`. This standing authorization does not extend to application/packaging source changes, destructive operations, merges, resets, branch changes, or edits to `PROJECT-DIRECTIVES.md`. Report the closeout only after the documentation update is complete; identify any unverified local state or blocker plainly.
