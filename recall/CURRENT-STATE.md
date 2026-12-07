@@ -9,7 +9,7 @@
 
 **Connector API Foundation** in `romy-prime/romy`, working branch `feature/connector-api-foundation`.
 
-Do not redirect to Manager work or reopen settled connector design. Follow the exact implementation sequence and acceptance constraints in:
+Do not redirect to a separate Manager-client workstream or reopen settled connector design. Follow the exact implementation sequence and acceptance constraints in:
 
 - `romy/docs/connector-api-foundation.md`
 - `romy/docs/ai-ecosystem-api-scope.md`
@@ -22,9 +22,9 @@ The three repositories remain separate authorities:
 
 | Repository | Responsibility | Default branch | Default-branch HEAD | Active/relevant branch | Branch HEAD |
 |---|---|---|---|---|---|
-| `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `6c136601e7d3304982fbdb0006ae2ae564808d71` |
+| `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61` |
 | `romy-prime/romycore` | Gentoo overlay, ebuilds, Manifests, patches, profiles, virtuals and Portage metadata | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No separate active branch recorded | — |
-| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `e6525154d007c3e0455d6d2059e9f30f790e03d9` | `main` | `e6525154d007c3e0455d6d2059e9f30f790e03d9` |
+| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `f3c512a655323e00f8142cd6e759866c114c1cc3` | `main` | `f3c512a655323e00f8142cd6e759866c114c1cc3` |
 
 These are GitHub refs checked on 2026-12-07. Always re-check branch heads before resuming; this table is a snapshot and must not be treated as permanently current.
 
@@ -38,11 +38,23 @@ These are GitHub refs checked on 2026-12-07. Always re-check branch heads before
 
 - Re-read the startup bootstrap, controlled owner directives, recall index and this current-state record from `romy-prime/romy-docs/main`.
 - Re-checked the live GitHub default-branch HEADs: `romy` main `3086787356c0caaa350803705d046d0dc8e2d1c9`; `romycore` main `398750db244bfdf86ac14f771dda1a3a3d45f204`; `romy-docs` main `e6525154d007c3e0455d6d2059e9f30f790e03d9`.
-- Re-checked the active `romy` branch: `feature/connector-api-foundation` at `6c136601e7d3304982fbdb0006ae2ae564808d71`. The Manager foundation branch remains at `43e111f66bc0ef60c016187a3b27ac4877c02167`.
+- Re-checked the active `romy` branch: `feature/connector-api-foundation` at `6c136601e7d3304982fbdb0006ae2ae564808d71`. The earlier native-interface foundation branch remains at `43e111f66bc0ef60c016187a3b27ac4877c02167`.
 - Re-read the application governance, README, architecture status, connector handoff and ecosystem scope on the active branch, plus the `romycore` README. The active task and its owner-approved sequence remain unchanged.
 - No application or packaging source was modified in this closeout. No build or tests were run; no new implementation validation is claimed.
 - Local checkout status, dirty state, worktree isolation and synchronization remain **not verified**. GitHub inspection does not establish local machine state.
 - No other recall record or index entry required a factual change during this closeout.
+
+## Product and repository naming alignment — 2026-12-07
+
+The owner reconfirmed the distinct product and repository naming:
+
+- RomyCore is the local system application, system-services stack, manager and controller, with a native system interface.
+- Romy-Face is the browser interface. Romy-Know, Romy-Think, Romy-Learn and Romy-Speak are distinct components.
+- `romy-prime/romy` is application source only; `romy-prime/romycore` is the Gentoo packaging/overlay repository; `romy-prime/romy-docs` is project documentation and durable recall. Product component names must never be inferred from repository names.
+
+The following application-source documentation was aligned on `feature/connector-api-foundation`: `README.md`, `docs/project-governance.md`, `docs/architecture-status.md`, `docs/manager-architecture.md`, `manager/README.md`, `docs/manager-api-map.md` and `docs/connector-api-foundation.md`. Latest observed source-branch commit: `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`. These were documentation-only changes; no application code, Gentoo packaging or tests were changed/run.
+
+`recall/PROJECT-BASELINE.md` was updated to state the product component names and distinguish them from repository names. The controlled `recall/PROJECT-DIRECTIVES.md` still contains older standalone Manager/Studio product wording. It has not been edited because it is an owner-controlled directive file; explicit authorization to update that exact file is still required before the recall bootstrap and source docs can be fully consistent.
 
 ## Connector work position
 
@@ -62,7 +74,7 @@ Treat these as **documented implementation claims to verify against the live bra
 - Native connector request execution, runtime capability verification, broader operation coverage and the central endpoint registry remain work to inspect/complete according to the current source and handoff.
 - The connector handoff explicitly reports that the added Go tests have **not been executed in the recorded environment**. Do not report them as passing.
 - No current local build/test result is established by this snapshot.
-- Do not infer that the Manager, Studio, MCP or CLI have been migrated to the connector operation boundary unless live source and tests demonstrate it.
+- Do not infer that RomyCore's native interface, Romy-Face, MCP or CLI have been migrated to the connector operation boundary unless live source and tests demonstrate it.
 
 ## Exact next step
 
