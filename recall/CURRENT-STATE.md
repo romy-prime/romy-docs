@@ -1,0 +1,76 @@
+# Romy — Current Project State
+
+**Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
+
+**Last refreshed:** 2026-12-07  
+**Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
+
+## Active task
+
+**Connector API Foundation** in `romy-prime/romy`, working branch `feature/connector-api-foundation`.
+
+Do not redirect to Manager work or reopen settled connector design. Follow the exact implementation sequence and acceptance constraints in:
+
+- `romy/docs/connector-api-foundation.md`
+- `romy/docs/ai-ecosystem-api-scope.md`
+- `romy/docs/architecture-status.md`
+- `romy/docs/project-governance.md`
+
+## Repository identity and live GitHub state
+
+The three repositories remain separate authorities:
+
+| Repository | Responsibility | Default branch | Default-branch HEAD | Active/relevant branch | Branch HEAD |
+|---|---|---|---|---|---|
+| `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `6c136601e7d3304982fbdb0006ae2ae564808d71` |
+| `romy-prime/romycore` | Gentoo overlay, ebuilds, Manifests, patches, profiles, virtuals and Portage metadata | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No separate active branch recorded | — |
+| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `f392a8944231f06045b5a8012560fd2c82e5d39a` | `main` | `f392a8944231f06045b5a8012560fd2c82e5d39a` |
+
+These are GitHub refs checked on 2026-12-07. Always re-check branch heads before resuming; this table is a snapshot and must not be treated as permanently current.
+
+### Local checkout status
+
+- The owner reports that `romy-docs` has now been cloned to `~/src/romy-docs`; the local status/HEAD has not yet been supplied or independently verified.
+- Local status and synchronization of `~/src/romy` and `~/src/romycore` are not established by the GitHub checks above.
+- Before any local build or source edit, verify the correct isolated phase worktree/checkout and preserve the protected source tree as required by `romy/docs/project-governance.md`.
+
+## Connector work position
+
+The connector handoff describes these implementation slices on the active branch:
+
+1. Versioned connector definitions and validated connector-type profiles for Ollama and llama.cpp.
+2. Read-only Core connector-type, configured-instance and declared-versus-observed capability views.
+3. An internal connector execution/adapter registry.
+4. Typed synchronous `inference.generate` operation and native translations for Ollama and llama.cpp.
+5. Read-only llama.cpp served-model inventory adapted into the existing catalogue boundary.
+
+Treat these as **documented implementation claims to verify against the live branch source** before relying on them. Do not assume that every described slice is complete merely because it appears in the handoff.
+
+### Known gaps and validation status
+
+- The existing managed-only execution/configuration gate is documented as an implementation limitation. It does not replace the accepted Level 1–4 protection model. Level 3 interface use must remain distinct from lifecycle ownership.
+- Native connector request execution, runtime capability verification, broader operation coverage and the central endpoint registry remain work to inspect/complete according to the current source and handoff.
+- The connector handoff explicitly reports that the added Go tests have **not been executed in the recorded environment**. Do not report them as passing.
+- No current local build/test result is established by this snapshot.
+- Do not infer that the Manager, Studio, MCP or CLI have been migrated to the connector operation boundary unless live source and tests demonstrate it.
+
+## Exact next step
+
+1. Retrieve the live files on `feature/connector-api-foundation`; inspect the current source and tests rather than relying on this summary.
+2. Verify the local checkout is the isolated Connector API Foundation worktree/clone required by the protected-source-tree rule. Do not run build cleanup or destructive commands before that is established.
+3. Inspect the existing connector implementation, provider boundary, Core service/configuration and tests.
+4. Continue the owner-approved sequence:
+   - finish and test the common connector definition/operation contract;
+   - integrate selected connectors into unified inventory/Core using the accepted Level 1–4 protection model;
+   - centralize native endpoint mappings, access and translation in the endpoint registry.
+5. Record actual commands, test results, failures and limitations here only after they are observed. Keep source implementation status separate from validation status.
+
+## Updating this record
+
+- Update this file when a meaningful project state change occurs: task position, branch/HEAD, implementation status, validation, blocker or next step.
+- Record the date, repository, branch and exact commit SHA for each snapshot.
+- Distinguish **decision**, **documented**, **implemented**, **tested/validated**, **not validated**, **pending** and **historical**.
+- Verify all three GitHub repositories when refreshing the cross-repository state. Do not claim local clones are synchronized unless their local branch/status is checked.
+- Keep this file concise and factual. Do not put secrets here.
+- Do not edit `recall/PROJECT-DIRECTIVES.md` without the owner's explicit authorization. This status file does not override the owner directives or in-tree governance.
+
