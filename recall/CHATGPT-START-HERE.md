@@ -10,7 +10,8 @@ Use the connected GitHub integration. Do not rely on conversation memory, a prev
    `recall/PROJECT-DIRECTIVES.md`
 2. Read the entire file. This is the controlled owner directive authority. Follow it.
 3. Fetch and read `romy-prime/romy-docs/recall/README.md` from `main`.
-4. Use the recall index to retrieve only the relevant factual records needed for the current task. Do not dump the entire recall folder into the conversation.
+4. Fetch and read `romy-prime/romy-docs/recall/CURRENT-STATE.md` from `main`. Treat it as the current cross-repository handoff snapshot, then verify its branch heads and implementation claims against live GitHub source/status before relying on them.
+5. Use the recall index to retrieve only the relevant factual records needed for the current task. Do not dump the entire recall folder into the conversation.
 
 ### Retrieval failure is a stop condition
 
