@@ -17,6 +17,7 @@ or duplicate those directives.
 
 ## Current baseline and repository state
 
+- [Current project state](CURRENT-STATE.md) — live handoff snapshot: active task, repository heads, verified implementation/validation status, blockers and exact next step. Refreshed during the session closeout cycle triggered by “good night”.
 - [Project baseline](PROJECT-BASELINE.md) — the three-repository split, package identity rules, virtual-provider model, original `setpkg` status, and runtime architecture.
 - [Repository import status](REPOSITORY-IMPORT-STATUS.md) — current GitHub state, imported overlay inventory, validation boundaries, and source-document reconciliation still needed before the `romy` source import.
 
