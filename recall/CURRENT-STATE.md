@@ -2,7 +2,7 @@
 
 **Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
 
-**Last refreshed:** 2026-12-07  
+**Last refreshed:** 2026-12-07 (session closeout)  
 **Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
 
 ## Active task
@@ -24,7 +24,7 @@ The three repositories remain separate authorities:
 |---|---|---|---|---|---|
 | `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `6c136601e7d3304982fbdb0006ae2ae564808d71` |
 | `romy-prime/romycore` | Gentoo overlay, ebuilds, Manifests, patches, profiles, virtuals and Portage metadata | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No separate active branch recorded | — |
-| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `f392a8944231f06045b5a8012560fd2c82e5d39a` | `main` | `f392a8944231f06045b5a8012560fd2c82e5d39a` |
+| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `e6525154d007c3e0455d6d2059e9f30f790e03d9` | `main` | `e6525154d007c3e0455d6d2059e9f30f790e03d9` |
 
 These are GitHub refs checked on 2026-12-07. Always re-check branch heads before resuming; this table is a snapshot and must not be treated as permanently current.
 
@@ -33,6 +33,16 @@ These are GitHub refs checked on 2026-12-07. Always re-check branch heads before
 - The owner reports that `romy-docs` has now been cloned to `~/src/romy-docs`; the local status/HEAD has not yet been supplied or independently verified.
 - Local status and synchronization of `~/src/romy` and `~/src/romycore` are not established by the GitHub checks above.
 - Before any local build or source edit, verify the correct isolated phase worktree/checkout and preserve the protected source tree as required by `romy/docs/project-governance.md`.
+
+## Session closeout verification — 2026-12-07
+
+- Re-read the startup bootstrap, controlled owner directives, recall index and this current-state record from `romy-prime/romy-docs/main`.
+- Re-checked the live GitHub default-branch HEADs: `romy` main `3086787356c0caaa350803705d046d0dc8e2d1c9`; `romycore` main `398750db244bfdf86ac14f771dda1a3a3d45f204`; `romy-docs` main `e6525154d007c3e0455d6d2059e9f30f790e03d9`.
+- Re-checked the active `romy` branch: `feature/connector-api-foundation` at `6c136601e7d3304982fbdb0006ae2ae564808d71`. The Manager foundation branch remains at `43e111f66bc0ef60c016187a3b27ac4877c02167`.
+- Re-read the application governance, README, architecture status, connector handoff and ecosystem scope on the active branch, plus the `romycore` README. The active task and its owner-approved sequence remain unchanged.
+- No application or packaging source was modified in this closeout. No build or tests were run; no new implementation validation is claimed.
+- Local checkout status, dirty state, worktree isolation and synchronization remain **not verified**. GitHub inspection does not establish local machine state.
+- No other recall record or index entry required a factual change during this closeout.
 
 ## Connector work position
 
