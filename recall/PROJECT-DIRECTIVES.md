@@ -141,10 +141,16 @@ nor a chat summary replaces checking the repositories.
    whether each model/pipeline pairing is suitable. If a required stage is
    unsupported or incompatible, report that pipeline as unavailable for that
    model with the specific reason/evidence.
-5. The application is intended to be browser-based as a coherent Studio
-   experience, with the existing native Manager remaining a separate
-   administration client. Do not collapse the Manager, Core and Studio into
-   duplicate authorities.
+5. The product component boundaries are:
+   - **RomyCore** is the local system application: Romy's system-services
+     stack, manager and controller, with its native system interface.
+   - **Romy-Face** is the browser interface.
+   - **Romy-Know**, **Romy-Think**, **Romy-Learn** and **Romy-Speak** are
+     distinct Romy components.
+   The existing Go Core service and native Qt interface are implementation
+   layers within RomyCore, not separate product authorities. Do not describe
+   the native interface or the browser interface as separate Manager/Studio
+   products, and do not create competing Core authorities.
 
 ## 5. Resource protection, permission and lifecycle boundaries
 
@@ -177,17 +183,23 @@ and not a fixed menu.
 
 ## 6. Core, clients and service boundaries
 
-1. Romy Core is the central service and authority for application operations.
-2. The versioned REST/OpenAPI API and MCP server must expose the same underlying
+1. **RomyCore is the local system application** and the central manager,
+   controller and authority for Romy's system services and application
+   operations. Its system-services stack includes the existing Go Core service
+   and its versioned local API.
+2. The versioned REST/OpenAPI API and MCP server expose the same underlying
    Core service operations. They are interfaces to the same operations, not
    separate business-logic implementations.
-3. `romyctl`, native Manager and browser Studio are Core clients. They must
-   use Core operations and must not independently implement provider/backend
+3. `romyctl`, RomyCore's native system interface and Romy-Face use those Core
+   operations. They must not independently implement provider/backend
    management logic or call connector-native endpoints directly.
-4. Keep the existing Go Core/API and accepted architecture. Do not introduce a
-   duplicate backend, second Core, second supervisor or competing authority.
-5. The native Manager is C++/Qt 6 and uses the Core API. Do not replace it with
-   a root desktop application or move backend logic into the GUI.
+4. Keep the existing Go Core/API as part of RomyCore's system-services stack.
+   Do not introduce a duplicate backend, second Core, second supervisor or
+   competing authority.
+5. RomyCore's native C++/Qt 6 interface is the system-application interface;
+   Romy-Face is the browser interface. Neither is a separate competing
+   product or authority. Keep backend logic in the Core service layer rather
+   than moving it into the interface.
 6. The Knowledge Library is an independent service/product with its own
    storage, ingestion, API, CLI, administration, backup and lifecycle. Romy is
    its client; Romy must not directly own or mutate its database, content files
@@ -282,6 +294,7 @@ The owner established the component names and their distinct responsibilities:
   updates; preserve originals and apply confirmed changes as traceable diffs,
   revisions or alternatives.
 - **`romy-think`** — context engine using RAM/SSD/HDD tiers.
+- **`romy-speak`** — Romy's speech and voice component.
 - A dedicated approximately **0.5B-class context-manager worker** handles
   backlog and context data flow inside `romy-think`; it is not a fourth
   top-level subsystem.
@@ -302,8 +315,9 @@ owner explicitly changes priority.
 
 The application repository's `docs/architecture-status.md` contains the
 broader implementation queue. It must be read for context, but the current
-owner-directed connector task must not be displaced by the next queued Manager
-item while this active task remains unfinished.
+owner-directed connector task must not be displaced by the next queued
+RomyCore system-interface or administration task while this active task remains
+unfinished.
 
 ## 13. Change-control procedure for this file
 
