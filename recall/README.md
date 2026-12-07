@@ -2,6 +2,11 @@
 
 This directory preserves important context that is easy to lose between development sessions. It is a working project memory, not a substitute for reading current source or checking live machine state.
 
+## New-chat startup
+
+**Drop this file into a new ChatGPT conversation to begin Romy recall:**
+[CHATGPT-START-HERE.md](CHATGPT-START-HERE.md) — permanent, repository-hosted startup instructions. It directs the assistant to retrieve the controlled owner directives and recall index from GitHub, then follow the mandatory project session-start procedure. Update this bootstrap when the owner changes the startup/retrieval workflow; never use it as a substitute for the owner directives.
+
 ## Mandatory owner directives
 
 **Before any Romy recall or project work, read
