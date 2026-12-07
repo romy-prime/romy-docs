@@ -65,6 +65,10 @@ Treat these as **documented implementation claims to verify against the live bra
    - centralize native endpoint mappings, access and translation in the endpoint registry.
 5. Record actual commands, test results, failures and limitations here only after they are observed. Keep source implementation status separate from validation status.
 
+## Session closeout
+
+The owner's phrase **“good night”** is the session closeout trigger defined in `CHATGPT-START-HERE.md`. On that trigger, finish the already-authorized in-progress action, refresh this record against all three live repositories, record only verified results, update relevant recall records/index entries, and commit the resulting recall/status documentation changes to `romy-docs`. This standing authorization does not extend to application/packaging source changes, destructive operations, merges, resets, branch changes, or edits to `PROJECT-DIRECTIVES.md`. Report the closeout only after the documentation update is complete; identify any unverified local state or blocker plainly.
+
 ## Updating this record
 
 - Update this file when a meaningful project state change occurs: task position, branch/HEAD, implementation status, validation, blocker or next step.
