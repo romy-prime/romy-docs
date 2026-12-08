@@ -2,7 +2,7 @@
 
 **Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
 
-**Last refreshed:** 2026-12-07 (session closeout)  
+**Last refreshed:** 2026-12-07 (good-night session closeout)  
 **Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
 
 ## Active task
@@ -24,7 +24,7 @@ The three repositories remain separate authorities:
 |---|---|---|---|---|---|
 | `romy-prime/romy` | Application source, APIs, tests, in-tree contracts and build documentation | `main` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61` |
 | `romy-prime/romycore` | Gentoo overlay, ebuilds, Manifests, patches, profiles, virtuals and Portage metadata | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No separate active branch recorded | — |
-| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `6490880505852996638c221c80689bb740b14380` | `main` | `6490880505852996638c221c80689bb740b14380` |
+| `romy-prime/romy-docs` | Online documentation, owner directives and durable recall | `main` | `1f1c537d1204807a5825af62e86877d0e916d7c5` | `main` | `1f1c537d1204807a5825af62e86877d0e916d7c5` |
 
 These are GitHub refs checked on 2026-12-07. Always re-check branch heads before resuming; this table is a snapshot and must not be treated as permanently current.
 
@@ -123,6 +123,106 @@ These are owner-authorized directives, not assistant suggestions.
 ## Session closeout
 
 The owner's phrase **“good night”** is the session closeout trigger defined in `CHATGPT-START-HERE.md`. On that trigger, finish the already-authorized in-progress action, refresh this record against all three live repositories, record only verified results, update relevant recall records/index entries, and commit the resulting recall/status documentation changes to `romy-docs`. This standing authorization does not extend to application/packaging source changes, destructive operations, merges, resets, branch changes, or edits to `PROJECT-DIRECTIVES.md`. Report the closeout only after the documentation update is complete; identify any unverified local state or blocker plainly.
+
+
+## Session closeout verification — 2026-12-07 (good-night trigger)
+
+This closeout supersedes the earlier session snapshots above. It was performed
+under the standing session-closeout authorization recorded in this file. The
+controlled owner-directives file was read and was not modified.
+
+### Live repository state checked
+
+- `romy-prime/romy`:
+  - `main`: `3086787356c0caaa350803705d046d0dc8e2d1c9`
+  - `feature/connector-api-foundation`: `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`
+- `romy-prime/romycore` `main`:
+  `398750db244bfdf86ac14f771dda1a3a3d45f204`
+- `romy-prime/romy-docs` `main`, before this closeout commit:
+  `1f1c537d1204807a5825af62e86877d0e916d7c5`
+- Private phase repository `romy-prime/-romy-workbench`,
+  `feature/connector-api-foundation`:
+  `59fbe1dca8c6986e3300b53541953521df78f44a`
+
+The production application branch remains at its prior baseline. The connector
+implementation reviewed below is in the separate private workbench; it has not
+been promoted to `romy-prime/romy`. The workbench is an isolated phase layer,
+not a replacement for the three canonical repository responsibilities.
+
+### Connector implementation and validation
+
+- The workbench contains the typed `inference.generate` and text-only,
+  non-streaming `inference.chat` v1 contracts; Ollama and llama.cpp native
+  HTTP/JSON translations; Core routes; OpenAPI definitions; and `romyctl`
+  calls through Core.
+- Enabled external Ollama and llama.cpp registrations can use those implemented
+  operations without transferring process, model-store or lifecycle ownership.
+  llama.cpp inventory is limited to the model(s) its server reports as served.
+- GitHub Actions run #7 passed the full `go test ./...` workflow on code commit
+  `a40fc84e30d439674fa09d0a10ef589272f16dbe`.
+- GitHub Actions run #10 passed the full `go test ./...` workflow on workbench
+  head `59fbe1dca8c6986e3300b53541953521df78f44a`. The commits after the code
+  commit are documentation-only.
+- The owner ran `gofmt`, `git diff --check` and `go test ./...` on ZN2/Gentoo
+  after pulling workbench commit `23e7018b8876d42beeda5c0c43c97eacf3bf3185`;
+  all completed successfully.
+- That local formatting pass left seven tracked paths modified. Their exact
+  diffs were not reviewed or committed. The local checkout has not been
+  rechecked since the workbench advanced with documentation-only commits, so
+  its current HEAD, dirty state and synchronization remain unverified. Preserve
+  those modifications; do not reset or discard them.
+- No live request to the owner's production Ollama or llama.cpp services has
+  yet been validated. The automated endpoint tests use simulated HTTP servers.
+  Do not describe real-model chat as tested.
+
+### Review findings — pending, not yet changed
+
+1. The native HTTP client follows redirects by default. The configured URL is
+   checked as loopback, but redirect destinations are not checked before the
+   next request. Enforce redirect safety before treating the loopback boundary
+   as complete.
+2. The execution registry accepts an endpoint-registry instance, while the
+   built-in adapters obtain the global built-in endpoint registry directly for
+   transforms. The current static built-in setup works, but this bypasses the
+   injected resolver and weakens the extensible registry boundary.
+3. REST handlers classify errors using substring matching. Unsupported
+   operations and upstream model/request errors can be mapped to a generic
+   `502` rather than distinct typed outcomes. Replace string classification
+   with typed errors and explicit status mapping.
+4. The Ollama chat profile marks the native binding `streaming: true`, while
+   this common operation explicitly sends `stream: false`. Clarify whether
+   this field describes endpoint capability or this operation's execution mode.
+5. The executable connector slice currently demonstrates HTTP/JSON inference
+   adapters for Ollama and llama.cpp. The selected ecosystem also includes CLI,
+   library, Python-runtime and artifact-handler integrations; these must not
+   be represented as implemented by the current HTTP adapter. No MCP server
+   implementation is present in the workbench tree yet, although REST/OpenAPI
+   and MCP are required interfaces to the same Core operations.
+
+These are review findings, not completed fixes. No code was changed during the
+review or closeout.
+
+### Exact next step
+
+Continue the active Connector API Foundation in this order:
+
+1. Harden redirect handling so every request destination remains within the
+   allowed local boundary.
+2. Make built-in adapters use the shared endpoint-registry dependency supplied
+   by Core rather than independently resolving through a global singleton.
+3. Introduce typed connector/transport errors and explicit HTTP status mapping.
+4. Clarify the semantics of the profile streaming metadata and align its tests.
+5. Re-run the full Go suite and then validate `inference.chat` against a real,
+   enabled local Ollama instance on ZN2. Do not assume an instance ID or model;
+   obtain them from live Core inventory at test time.
+6. Continue the wider connector contract/integration work, including the
+   non-HTTP integration mechanisms and the shared Core/MCP interface, without
+   implying they are covered by the current proof slice.
+
+No application-source or Gentoo-packaging changes were made by this closeout.
+No local checkout was modified, and no destructive or lifecycle operation was
+performed. The recall index already links to this current-state file; no index
+change was needed.
 
 ## Updating this record
 
