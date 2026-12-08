@@ -471,3 +471,95 @@ the prior external-use implementation. Latest verified workbench branch HEAD:
   real external service was queried or used during this work.
 - Continue from the verified live branch heads above; re-check refs before
   making any further change.
+
+
+## Session closeout — 2026-12-08 evening
+
+The owner reaffirmed that the resource-ownership rule is a binding directive,
+not a suggestion or a topic for negotiation. This closeout records the work
+performed in this session and supersedes any earlier session note that says
+the dependent application documentation still needed alignment.
+
+### Binding resource rule
+
+Romy is self-contained. She may observe non-owned local models, tools and
+applications only to the extent of passive presence/basic identifying
+metadata. If she does not own a resource, that is the limit: no probing,
+health checks, API/HTTP requests, CLI execution, library calls, private
+application/store/workflow inspection, connection, use, inference, inventory
+queries, routing, assignment, operational monitoring, configuration, install
+over, update, repair, start, stop or removal.
+
+**Discovery creates an opportunity to offer; it does not create permission to
+act.** Import offers belong in Manage only, never the conversational Face
+interface. The user may decline, import and leave the original in place, or
+import and request removal of the original only after Romy verifies the
+Romy-owned copy is complete and usable. Import establishes ownership only over
+the imported copy, not the original. There is no Level 1–4 model, equivalent
+tier system, or separate external API-use permission.
+
+### Work completed and repository state
+
+- `romy-prime/romy-docs`, `main`: owner directive is in
+  `recall/PROJECT-DIRECTIVES.md`, section 5. This session updated
+  `recall/CURRENT-STATE.md` and added
+  `recall/SESSION-CLOSEOUT-2026-12-08.md`. Do not edit the controlled
+  directive file without following its change-control section.
+- `romy-prime/romy`,
+  `feature/connector-api-foundation`, verified HEAD
+  `dd957bbfa0aead815e4a2b0c776fd65f84cd56cd`: documentation aligned with
+  the owner rule. The application repo has the append-only patch
+  `docs/patches/0001-2026-12-08-owner-lifecycle-resource-boundary.patch`,
+  indexed in `docs/patches/README.md`. This was documentation-only; no
+  application source was promoted or changed.
+- `romy-prime/-romy-workbench`,
+  `feature/connector-api-foundation`, verified HEAD
+  `165abe0f87d254d31696bef2f87c736d23bacff0`: isolated implementation and
+  phase documentation were updated. Source correction commits:
+  - `bd1c3a6289cfabf8c1724c28776ec37ce103c1b0` — reject non-owned connector
+    execution and model inventory; no external Ollama/llama.cpp inventory or
+    inference requests.
+  - `ebe0728c17cf47b9aaf3e8ef220875a56a8f4fab` — runtime startup checks local
+    port occupancy without sending a request to an existing listener.
+  - `94af541a646af585bc38e09d7ca3727134b66e80` — remove system-wide Ollama
+    process/environment scanning and associated process-guard implementation
+    from store migration.
+- GitHub Actions **Go tests run #13** completed with conclusion
+  `success` on source commit
+  `94af541a646af585bc38e09d7ca3727134b66e80`.
+- `romy-prime/romycore`, `main`, verified HEAD
+  `398750db244bfdf86ac14f771dda1a3a3d45f204`: no packaging changes.
+- No local checkout/worktree state or Gentoo-machine synchronization was
+  verified. No local tests were run. Do not assume the isolated workbench
+  source commits are present in the owner's local checkout or the application
+  repository.
+
+### Remaining work and limitations
+
+1. Implement passive local-resource discovery and the Manage-only import
+   workflow, including decline / import-and-retain / import-and-remove choices.
+   Removal must remain a separate explicit choice after successful copy
+   verification.
+2. **Ownership proof is not complete.** Core currently uses a
+   `management=managed` runtime registration as its gate. That flag alone
+   does not prove Romy installed or imported the resource. A verifiable
+   ownership-establishment path is still required before claiming the
+   directive is fully enforced. Do not treat registration, a URL, executable
+   path or connector definition as proof by itself.
+3. The whole-store migration CLI no longer inspects processes, but it does not
+   yet mechanically verify ownership of its source path. Keep it restricted
+   to verified Romy-owned stores. It is not the external-resource import path.
+4. Do not promote isolated workbench source to `romy-prime/romy` without
+   checking the active build layer, current refs and the project's change
+   controls. Preserve all existing work; no reset/revert or destructive cleanup.
+
+### Resume point
+
+Resume the owner-directed Connector API Foundation work from the verified
+workbench branch. First address the missing, verifiable ownership-establishment
+path and the Manage import workflow. Keep the full-lifecycle rule above as the
+controlling requirement. Do not reopen the rejected Level 1–4 or external-use
+design. Re-fetch live branch heads before further edits.
+
+Session ended at the owner's request; the owner said they were not feeling
+well. No additional project decisions are inferred from that statement.
