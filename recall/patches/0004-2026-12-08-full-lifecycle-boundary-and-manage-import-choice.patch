@@ -1,0 +1,64 @@
+--- a/recall/PROJECT-DIRECTIVES.md
++++ b/recall/PROJECT-DIRECTIVES.md
+@@ -2,27 +2,40 @@
+ 
+ **Romy manages Romy. She touches nothing else.**
+ 
+-1. Romy may operate only resources that Romy owns, installs or explicitly
+-   imports into her own managed environment. An externally owned or unimported
+-   resource is outside Romy's operational scope.
+-2. Default local discovery is passive and metadata-only. It must not call
+-   external APIs or HTTP endpoints, run health checks or CLIs, inspect
+-   processes or environments, load models, inspect private application
+-   databases, stores or workflows, or invoke, route through, start, stop,
+-   configure, update, modify or delete an unimported resource.
+-3. A discovered but unimported resource is an informational candidate only.
+-   Discovery, a connector definition, executable, open port, URL or existing
+-   configuration is not permission to probe or use it.
+-4. Manage is the explicit path to install Romy's own instance or import a
+-   selected local resource. Import copies the selected resource into Romy's
+-   configured store and verifies the copy. The original remains in place by
+-   default; cleaning it up is a separate action requiring separate explicit
+-   approval.
+-5. Romy must not take ownership of, operate, or mutate an external owner's
++1. Romy is self-contained and owns the complete lifecycle of the resources in
++   her managed environment. She may interact with, operate or use only
++   resources she owns. Ownership covers the entire lifecycle, not merely
++   connection or process supervision.
++2. Romy may passively observe the presence and basic identifying metadata of
++   local resources she does not own. Observation is informational only. It
++   does not permit probing, health checks, API/HTTP requests, CLI execution,
++   library calls, model loading, private application/database/store/workflow
++   inspection, connection, use, routing, assignment, monitoring, configuration,
++   installation changes, updates, repair, start/stop, or removal.
++3. **Discovery creates an opportunity to offer; it does not create permission
++   to act.** A discovered resource, connector definition, executable, open
++   port, URL or existing configuration is not permission, ownership or
++   authority. No permission tier or inferred exception can override this
++   boundary.
++4. Manage is the only place where Romy offers to import a discovered local
++   model, utility or other resource. The conversational Face interface must
++   not initiate or offer these import/cleanup actions. The user chooses
++   whether to import; discovery never triggers an import or other change.
++5. The Manage import choice must let the user choose whether the original
++   installation is left in place or removed after import. Romy must verify
++   that the Romy-owned import is complete and usable before performing a
++   separately selected removal of the original. If the user chooses to leave
++   the original in place, Romy leaves it untouched. The user may also decline
++   the import. No original installation is removed by default or by implication.
++6. Import brings a copy/resource into Romy's own configured environment and
++   establishes Romy's ownership only over that imported copy or installation.
++   Import does not silently transfer ownership of the original or authorize
++   any other interaction with it.
++7. Romy must not take ownership of, operate or mutate an external owner's
+    processes, model stores, databases, files or workflows. External ownership
+    is not silently adopted.
+-6. There is no Level 1–4 operational authority model. Do not reintroduce those
++8. There is no Level 1–4 operational authority model. Do not reintroduce those
+    levels, an equivalent tier system, or a parallel permission architecture.
+-7. Any action that changes a resource requires the user's explicit request
+-   and the relevant authorization. Discovery or availability is never
+-   authorization.
++9. Any action that changes a resource requires the user's explicit choice
++   through the appropriate Manage/Core operation. Discovery or availability is
++   never authorization.
