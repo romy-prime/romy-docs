@@ -133,10 +133,12 @@ nor a chat summary replaces checking the repositories.
    models, model sources, inference engines, runtimes, applications, media and
    speech systems, libraries, utilities, formats, assets, APIs, CLIs and
    workflows.
-3. Romy should discover and maintain a unified resource inventory, understand
-   what each resource can actually do, and select resources dynamically for a
-   user's requested work. Do not constrain her to a fixed provider/model/tool
-   menu.
+3. Romy should maintain a unified inventory of resources she owns, installs or
+   explicitly imports. Any passive discovery of other local resources is
+   informational only; it does not make those resources available for use.
+   Understand the actual capabilities of Romy's managed resources and select
+   among them dynamically for the requested work. Do not constrain her to a
+   fixed provider/model/tool menu.
 4. A model must be evaluated against the actual requested pipeline. Record
    whether each model/pipeline pairing is suitable. If a required stage is
    unsupported or incompatible, report that pipeline as unavailable for that
@@ -152,34 +154,34 @@ nor a chat summary replaces checking the repositories.
    the native interface or the browser interface as separate Manager/Studio
    products, and do not create competing Core authorities.
 
-## 5. Resource protection, permission and lifecycle boundaries
+## 5. Romy's resource boundary
 
-The accepted operational protection levels are exactly:
+**Romy manages Romy. She touches nothing else.**
 
-- **Level 1 — Directly managed by Romy.**
-- **Level 2 — Managed through an adapter.**
-- **Level 3 — Detected and utilized, without Romy owning installation or
-  lifecycle.**
-- **Level 4 — Catalogued / unsupported.**
-
-These levels describe operational authority. They are not inventory filters
-and not a fixed menu.
-
-1. Inventory/discovery, interface use, permission to perform an operation, and
-   ownership of installation/process/model-store/application lifecycle are
-   distinct facts.
-2. An externally managed resource may still be inventoried, probed and used
-   through an available API, CLI, library or hardware interface when the
-   connection, operation and authorization permit it.
-3. Romy must not take over an external owner's process, model store, database,
-   files or workflow merely because it can detect or communicate with them.
-4. Discovery alone must not mutate anything. Lifecycle or other state-changing
-   actions require the user's request and the relevant operation-specific
+1. Romy may operate only resources that Romy owns, installs or explicitly
+   imports into her own managed environment. An externally owned or unimported
+   resource is outside Romy's operational scope.
+2. Default local discovery is passive and metadata-only. It must not call
+   external APIs or HTTP endpoints, run health checks or CLIs, inspect
+   processes or environments, load models, inspect private application
+   databases, stores or workflows, or invoke, route through, start, stop,
+   configure, update, modify or delete an unimported resource.
+3. A discovered but unimported resource is an informational candidate only.
+   Discovery, a connector definition, executable, open port, URL or existing
+   configuration is not permission to probe or use it.
+4. Manage is the explicit path to install Romy's own instance or import a
+   selected local resource. Import copies the selected resource into Romy's
+   configured store and verifies the copy. The original remains in place by
+   default; cleaning it up is a separate action requiring separate explicit
+   approval.
+5. Romy must not take ownership of, operate, or mutate an external owner's
+   processes, model stores, databases, files or workflows. External ownership
+   is not silently adopted.
+6. There is no Level 1–4 operational authority model. Do not reintroduce those
+   levels, an equivalent tier system, or a parallel permission architecture.
+7. Any action that changes a resource requires the user's explicit request
+   and the relevant authorization. Discovery or availability is never
    authorization.
-5. Do not introduce new ownership tiers or a parallel permission model.
-6. Current managed-only implementation gates are implementation gaps where
-   they conflict with this accepted design; do not turn those limitations into
-   permanent policy.
 
 ## 6. Core, clients and service boundaries
 
@@ -222,7 +224,7 @@ The owner-established implementation sequence is:
 
 1. **Finish and test the common Connector API contract.**
 2. **Integrate connectors into Romy using that contract**, including the unified
-   resource inventory and the accepted Level 1–4 protection model.
+   inventory of Romy-owned, installed and explicitly imported resources.
 3. **Centralize native endpoint mappings, access and translation** in the
    endpoint registry. Romy subsystems and clients call Core operations, never
    connector-specific native routes.
@@ -282,8 +284,10 @@ the application repository merely because an online guide exists.
 4. Storage roles are independently configurable: primary Knowledge Library
    storage, fast workspace/render staging, and optional deep asset archive.
    Discovery of a mount is advisory; never silently claim or select it.
-5. Preserve external backend ownership. Romy may connect to external backends
-   without taking ownership of their processes, stores, models or workflows.
+5. Romy operates only backends that she owns, installs or explicitly imports
+   into her managed environment. She does not connect to, probe, invoke or
+   route through unimported external backends, and does not take ownership of
+   their processes, stores, models or workflows.
 
 ## 11. Knowledge, learning and context directives
 
