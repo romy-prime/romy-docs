@@ -2,7 +2,7 @@
 
 **Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
 
-**Last refreshed:** 2026-12-07 (good-night session closeout)  
+**Last refreshed:** 2026-12-08 (good-night session closeout)  
 **Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
 
 ## Active task
@@ -233,3 +233,124 @@ change was needed.
 - Keep this file concise and factual. Do not put secrets here.
 - Do not edit `recall/PROJECT-DIRECTIVES.md` without the owner's explicit authorization. This status file does not override the owner directives or in-tree governance.
 
+## Session closeout verification — 2026-12-08 (good-night trigger)
+
+This closeout was required by the explicit session-closeout procedure in
+`CHATGPT-START-HERE.md`. The owner had requested that the documentation
+alignment work resume in the morning; no application or packaging edits were
+made during this closeout.
+
+### Live GitHub repository state checked
+
+All three canonical repositories report `main` as their default branch.
+
+| Repository | Default branch HEAD | Active/relevant branch | Branch HEAD |
+|---|---|---|---|
+| `romy-prime/romy-docs` | `246f19f3abcf265a2924f1bf042a8d3732e76a6a` before this closeout commit | `main` | same pre-closeout HEAD |
+| `romy-prime/romy` | `3086787356c0caaa350803705d046d0dc8e2d1c9` | `feature/connector-api-foundation` | `81cd68dbc8dac3c2c9da8a68332a26e0313a0c61` |
+| `romy-prime/romycore` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | no separate active branch verified | — |
+
+The private phase repository `romy-prime/-romy-workbench` branch
+`feature/connector-api-foundation` was also checked at
+`59fbe1dca8c6986e3300b53541953521df78f44a`. This does not change the
+three-repository authority split.
+
+### What was actually completed in this session
+
+- Retrieved and read `recall/CHATGPT-START-HERE.md`,
+  `recall/PROJECT-DIRECTIVES.md`, `recall/README.md` and this current-state
+  record from `romy-docs/main`.
+- Re-checked the three canonical repository default-branch heads, the active
+  application branch and the private workbench branch against GitHub.
+- Re-read the application governance file and inspected the live application
+  README, architecture status, build status, Connector API Foundation and
+  ecosystem-scope documents on `feature/connector-api-foundation`.
+- No source, application documentation or Gentoo packaging file was changed in
+  `romy`, `romycore` or the private workbench. The earlier edit-preparation
+  attempts failed before any GitHub write.
+- No build or test was run as part of this closeout. No new validation is
+  claimed. Local clone HEADs, dirty state, worktree isolation and synchronization
+  remain **not verified**.
+
+### Owner clarification that must govern the pending documentation review
+
+The owner has since clarified the resource boundary more narrowly than the
+older Level 1–4 / Level 3 external-use text recorded in this file and in the
+application docs:
+
+- Default local discovery is passive and metadata-only. It must not call
+  external APIs or HTTP endpoints, run health checks or CLIs, inspect processes
+  or environments, load models, inspect private application databases/stores/
+  workflows, or start, stop, configure, update, invoke, route through, modify or
+  delete an unimported resource.
+- A discovered but unimported resource is an informational candidate only.
+  Discovery, a connector definition, executable, open port, URL or existing
+  configuration is not permission to probe or use it.
+- Manage is the explicit path to install Romy's own instance or import a
+  selected local resource. Model import copies into Romy's selected store and
+  verifies the copy; the original remains in place by default. Any cleanup of
+  the original is a separate action requiring separate explicit approval.
+- Only Romy-owned or explicitly imported/installed resources are operationally
+  available to Romy. External ownership is not silently adopted.
+- Romy owns her own architecture and connector contract. Ollama is one
+  connector, not Romy's foundation or mandatory runtime. Preserve its useful
+  native functionality while moving it behind the common Connector API; do
+  not make Ollama the platform authority.
+
+These are the owner's later direct clarifications from the active conversation.
+They have not yet been reconciled into the controlled directive file.
+
+### Verified documentation conflict — blocker, not silently resolved
+
+The controlled file
+`romy-docs/recall/PROJECT-DIRECTIVES.md`, blob
+`5b0aefb9c64e1c78c233523b3eb236cd594f44b0`, section 5 still defines the
+four-level model and says externally managed resources may be inventoried,
+probed and used through APIs/CLIs/libraries. Section 13 prohibits changing that
+controlled file without the owner's explicit authorization for the specific
+change. It was not edited during closeout.
+
+The live application branch also still contains the older target language:
+
+- `docs/architecture-status.md`, blob
+  `5ecba2313fb3975cafe907821658482b84d39079`, describes Level 3 detected/use
+  and treats external API/CLI/library use as permitted.
+- `docs/connector-api-foundation.md`, blob
+  `7ae68484ed7e92c89d4f24fd8d1a007b2945012b`, permits external probing/use at
+  Level 3 and calls managed-only enforcement an implementation gap.
+- `docs/ai-ecosystem-api-scope.md`, blob
+  `eae8d41ccd9e518553d87198780ebd6914e5eb29`, carries the same Level 3
+  detected-and-utilized policy.
+- `docs/build-status.md`, blob
+  `3fb1e08723bb675a3ae092d4eedbe9749c142b8f`, still labels managed-only
+  restrictions as gaps against that older four-level target.
+- `README.md`, blob
+  `5c27b7d16b1775ca6e523ebd236767bf5cd30946`, still presents the older
+  provider/model-management baseline.
+
+The documentation-alignment task is therefore **pending**. The controlled
+owner-directive conflict must be resolved before the dependent documentation
+can be made internally consistent. Do not modify
+`PROJECT-DIRECTIVES.md` without the exact authorization required by its
+section 13. Do not treat the old Level 3 language as the newly clarified target.
+
+### Documentation change-history directive
+
+The owner directed that documentation alterations be preserved as sequential,
+append-only unified diffs beside the original documents, with an index, so the
+full change chain remains reviewable. This closeout adds the first recall-side
+patch record under `recall/patches/`. Apply the same convention to future
+application documentation changes under `docs/patches/`. Never rewrite or
+remove an earlier patch.
+
+### Exact next step
+
+Resume the already-authorized documentation-alignment task on
+`romy-prime/romy`, branch `feature/connector-api-foundation`, from its
+verified HEAD above. First obtain the specific owner authorization needed to
+reconcile section 5 of `romy-docs/recall/PROJECT-DIRECTIVES.md` with the later
+passive-discovery/Manage-import boundary. Then align the dependent application
+documents to that rule, preserving accurate historical implementation facts
+and Ollama-specific functionality, and create a numbered unified diff beside
+the docs for every alteration. Do not change application code, run builds, or
+claim tests passed as part of that documentation task.
