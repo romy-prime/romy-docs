@@ -272,67 +272,45 @@ three-repository authority split.
   claimed. Local clone HEADs, dirty state, worktree isolation and synchronization
   remain **not verified**.
 
-### Owner clarification that must govern the pending documentation review
+### Corrected owner resource boundary — 2026-12-08
 
-The owner has since clarified the resource boundary more narrowly than the
-older Level 1–4 / Level 3 external-use text recorded in this file and in the
-application docs:
+The owner explicitly stated the governing boundary: **“Romy manages Romy. She
+touches nothing else.”** The controlled owner directives have now been corrected
+to remove the assistant-introduced Level 1–4 model and the permission to probe
+or operate unimported external resources.
 
-- Default local discovery is passive and metadata-only. It must not call
-  external APIs or HTTP endpoints, run health checks or CLIs, inspect processes
-  or environments, load models, inspect private application databases/stores/
-  workflows, or start, stop, configure, update, invoke, route through, modify or
-  delete an unimported resource.
-- A discovered but unimported resource is an informational candidate only.
-  Discovery, a connector definition, executable, open port, URL or existing
-  configuration is not permission to probe or use it.
+The authoritative rule is now recorded in
+`recall/PROJECT-DIRECTIVES.md`, section 5:
+
+- Romy operates only resources she owns, installs or explicitly imports into
+  her managed environment.
+- Default local discovery is passive and metadata-only. A discovered,
+  unimported resource is informational only; discovery, an executable, open
+  port, URL or configuration is not permission to probe or use it.
+- Romy does not call external APIs/HTTP endpoints, run health checks or CLIs,
+  inspect private processes/environments/stores/workflows, or invoke, route
+  through, start, stop, configure, update, modify or delete unimported
+  resources.
 - Manage is the explicit path to install Romy's own instance or import a
-  selected local resource. Model import copies into Romy's selected store and
-  verifies the copy; the original remains in place by default. Any cleanup of
-  the original is a separate action requiring separate explicit approval.
-- Only Romy-owned or explicitly imported/installed resources are operationally
-  available to Romy. External ownership is not silently adopted.
-- Romy owns her own architecture and connector contract. Ollama is one
-  connector, not Romy's foundation or mandatory runtime. Preserve its useful
-  native functionality while moving it behind the common Connector API; do
-  not make Ollama the platform authority.
+  selected local resource. Import copies and verifies the copy; the original
+  remains unless separately authorized for cleanup.
+- The Level 1–4 model and equivalent operational tier systems are not part of
+  Romy's design.
 
-These are the owner's later direct clarifications from the active conversation.
-They have not yet been reconciled into the controlled directive file.
+**Verified GitHub change:** `romy-prime/romy-docs`, `main`; commit
+`6b3b23dc9f45e15453ca6ffd4a1093e56f93b0e0`; resulting directive blob
+`2b4ab317934f3a303e0c585ef753883189f62977`.
 
-### Verified documentation conflict — blocker, not silently resolved
+### Remaining dependent application-documentation conflict
 
-The controlled file
-`romy-docs/recall/PROJECT-DIRECTIVES.md`, blob
-`5b0aefb9c64e1c78c233523b3eb236cd594f44b0`, section 5 still defines the
-four-level model and says externally managed resources may be inventoried,
-probed and used through APIs/CLIs/libraries. Section 13 prohibits changing that
-controlled file without the owner's explicit authorization for the specific
-change. It was not edited during closeout.
-
-The live application branch also still contains the older target language:
-
-- `docs/architecture-status.md`, blob
-  `5ecba2313fb3975cafe907821658482b84d39079`, describes Level 3 detected/use
-  and treats external API/CLI/library use as permitted.
-- `docs/connector-api-foundation.md`, blob
-  `7ae68484ed7e92c89d4f24fd8d1a007b2945012b`, permits external probing/use at
-  Level 3 and calls managed-only enforcement an implementation gap.
-- `docs/ai-ecosystem-api-scope.md`, blob
-  `eae8d41ccd9e518553d87198780ebd6914e5eb29`, carries the same Level 3
-  detected-and-utilized policy.
-- `docs/build-status.md`, blob
-  `3fb1e08723bb675a3ae092d4eedbe9749c142b8f`, still labels managed-only
-  restrictions as gaps against that older four-level target.
-- `README.md`, blob
-  `5c27b7d16b1775ca6e523ebd236767bf5cd30946`, still presents the older
-  provider/model-management baseline.
-
-The documentation-alignment task is therefore **pending**. The controlled
-owner-directive conflict must be resolved before the dependent documentation
-can be made internally consistent. Do not modify
-`PROJECT-DIRECTIVES.md` without the exact authorization required by its
-section 13. Do not treat the old Level 3 language as the newly clarified target.
+The application branch still contains assistant-introduced Level 1–4 / external
+use language in `docs/architecture-status.md`,
+`docs/connector-api-foundation.md`, `docs/ai-ecosystem-api-scope.md`,
+`docs/build-status.md` and `README.md`. Those statements are not owner
+requirements and must not be treated as the target design or as implementation
+gaps. They remain to be reconciled against the corrected owner directive on
+the application branch. No application source or application documentation
+was changed as part of this correction.
 
 ### Documentation change-history directive
 
