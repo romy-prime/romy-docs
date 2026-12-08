@@ -332,3 +332,43 @@ documents to that rule, preserving accurate historical implementation facts
 and Ollama-specific functionality, and create a numbered unified diff beside
 the docs for every alteration. Do not change application code, run builds, or
 claim tests passed as part of that documentation task.
+
+
+## Owner directive clarification — 2026-12-08
+
+The owner explicitly confirmed this as a full, binding Romy directive:
+
+**Discovery creates an opportunity to offer; it does not create permission to act.**
+
+The owner further clarified that Romy is self-contained and may interact with
+and use only resources she owns. This restriction applies to the entire
+resource lifecycle, not merely connection. For resources she does not own,
+Romy may passively observe presence/basic identifying metadata only. She may
+not probe, query, connect to, use, route through, assign, monitor operationally,
+configure, install over, update, repair, start, stop, or remove them.
+
+The user-authorized Manage import flow is now explicit in
+`recall/PROJECT-DIRECTIVES.md`, section 5:
+
+- Discovered local models/utilities/resources may be offered for import in
+  **Manage only**, not through the conversational Face interface.
+- The user may decline, import and leave the original installation untouched,
+  or import and request removal of the original.
+- If removal is selected, Romy must first verify the Romy-owned import is
+  complete and usable. No removal is automatic or implied.
+- Import establishes ownership only over the imported copy/installation; it
+  does not transfer ownership of the original.
+
+**Verified directive update:** `romy-prime/romy-docs`, `main`; commit
+`8b46a4b67a04415c1521b04bd85d2bc1b1d2561c`; resulting directive blob
+`41cdf90b51b75df65af1bdf405b273aaa00f6ea6`.
+
+**Append-only patch:** `recall/patches/0004-2026-12-08-full-lifecycle-boundary-and-manage-import-choice.patch`;
+indexed in `recall/patches/README.md`. No earlier patch was changed.
+
+The application branch `romy-prime/romy`,
+`feature/connector-api-foundation`, was verified at
+`81cd68dbc8dac3c2c9da8a68332a26e0313a0c61`. Its dependent documents still
+contain conflicting Level 1–4 and external-resource-use language. Application
+documentation has not yet been updated in this step. No application source,
+packaging source, local checkout or tests were changed or run.
