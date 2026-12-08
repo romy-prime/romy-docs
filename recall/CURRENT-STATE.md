@@ -372,3 +372,102 @@ The application branch `romy-prime/romy`,
 contain conflicting Level 1–4 and external-resource-use language. Application
 documentation has not yet been updated in this step. No application source,
 packaging source, local checkout or tests were changed or run.
+
+
+## Owner lifecycle boundary — implementation and documentation follow-through (2026-12-08)
+
+This section supersedes the earlier "Remaining dependent application-documentation
+conflict" and "Exact next step" notes above. The owner directive is binding:
+Romy is self-contained and may interact with or use only resources she owns
+across their entire lifecycle. Non-owned local resources are passive
+presence/basic-metadata observations only. **Discovery creates an opportunity
+to offer; it does not create permission to act.** Import offers belong in
+Manage, never the conversational Face interface. The user chooses whether to
+decline, import and leave the original in place, or import and remove the
+original after the Romy-owned copy is verified.
+
+### Verified repository state
+
+| Repository | Branch | Verified HEAD | Result |
+|---|---|---|---|
+| `romy-prime/romy` | `feature/connector-api-foundation` | `dd957bbfa0aead815e4a2b0c776fd65f84cd56cd` | Application documentation aligned; no application source changed |
+| `romy-prime/-romy-workbench` | `feature/connector-api-foundation` | `165abe0f87d254d31696bef2f87c736d23bacff0` | Isolated implementation and phase documentation updated |
+| `romy-prime/romy-docs` | `main` | `6e74bf9404793330385ed379856306f4d0151074` before this update | Owner directive and recall |
+| `romy-prime/romycore` | `main` | `398750db244bfdf86ac14f771dda1a3a3d45f204` | No packaging changes |
+
+The owner directive is recorded in `recall/PROJECT-DIRECTIVES.md`, section 5.
+Its verified update is `romy-docs` commit
+`8b46a4b67a04415c1521b04bd85d2bc1b1d2561c`, blob
+`41cdf90b51b75df65af1bdf405b273aaa00f6ea6`. Its append-only patch is
+`recall/patches/0004-2026-12-08-full-lifecycle-boundary-and-manage-import-choice.patch`.
+
+### Application documentation alignment
+
+The application branch documentation was aligned across the README and the
+architecture, build-status, connector, ecosystem, Manager, model, provider,
+runtime and routing contracts. The old Level 1–4 model and external-interface
+use policy were removed as target design. Historical implementation facts
+were retained where appropriate and labeled as historical/superseded.
+
+Append-only unified diff:
+`romy-prime/romy/docs/patches/0001-2026-12-08-owner-lifecycle-resource-boundary.patch`,
+indexed by `romy-prime/romy/docs/patches/README.md`.
+
+No application implementation source was changed or promoted to
+`romy-prime/romy`; this was a documentation-only application-repository
+change.
+
+### Isolated workbench implementation corrections
+
+The active workbench branch received these source corrections:
+
+- `bd1c3a6289cfabf8c1724c28776ec37ce103c1b0`: connector execution, provider
+  model inventory and catalogue paths reject non-owned registrations. External
+  Ollama/llama.cpp endpoints are not queried for inventory or inference.
+- `ebe0728c17cf47b9aaf3e8ef220875a56a8f4fab`: runtime startup checks local
+  port occupancy without sending a request to an existing listener.
+- `94af541a646af585bc38e09d7ca3727134b66e80`: removed system-wide Ollama
+  process/environment scanning from store migration and removed the associated
+  process-guard implementation/tests. The migration utility no longer inspects
+  non-owned processes or reads their environments.
+
+GitHub Actions **Go tests run #13 passed** on source commit
+`94af541a646af585bc38e09d7ca3727134b66e80`. This validates the full Go test
+workflow for the code state after these corrections. It does not validate
+local ZN2 hardware, a real inference workload, or the not-yet-built Manage
+import UI/API.
+
+Workbench phase documentation was aligned, including historical labeling of
+the prior external-use implementation. Latest verified workbench branch HEAD:
+`165abe0f87d254d31696bef2f87c736d23bacff0`.
+
+### Remaining enforcement gaps — do not claim complete ownership enforcement
+
+1. The Manage passive-discovery/import workflow is not implemented. The
+   required user choices (decline; import and retain original; import and
+   remove original after verification) still need implementation.
+2. The Core ownership gate currently relies on the provider runtime
+   `management=managed` registration. That flag is not, by itself, proof that
+   Romy installed or imported the runtime. The documentation now states that
+   registration alone does not establish ownership; the implementation still
+   needs an explicit, verifiable ownership-establishment path before this
+   boundary can be claimed complete. Do not treat a configured/managed flag,
+   URL, executable path or connector definition as independent proof.
+3. The whole-store migration CLI no longer inspects processes, but its source
+   path ownership is not yet mechanically verified. It is documented for
+   Romy-owned stores only; do not use it to import a non-owned store. The
+   Manage import workflow must own that path.
+4. Original-source removal after import must remain a separate explicit user
+   choice and must occur only after successful verification of the Romy-owned
+   copy. No automatic cleanup is permitted.
+
+### Local and validation state
+
+- GitHub Actions Go tests run #13 passed as noted above.
+- No local checkout, worktree isolation, dirty state, or synchronization was
+  verified in this pass. Do not assume the owner's Gentoo checkout has these
+  commits.
+- No application source was promoted, no Gentoo packaging was changed, and no
+  real external service was queried or used during this work.
+- Continue from the verified live branch heads above; re-check refs before
+  making any further change.
