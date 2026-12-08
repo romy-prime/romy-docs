@@ -13,4 +13,6 @@ patch.
 
 | [0003 — verified resource-boundary diff](0003-2026-12-08-verified-resource-boundary-diff.patch) | 2026-12-08 | `728f7e46f21444e37804389ddb602e593825bf41` | `recall/PROJECT-DIRECTIVES.md`, `recall/CURRENT-STATE.md` | Verified full-file unified diff for the owner-authorized correction. |
 
+| [0004 — full lifecycle boundary and Manage import choice](0004-2026-12-08-full-lifecycle-boundary-and-manage-import-choice.patch) | 2026-12-08 | `f965830e0e2a55944e24478703cdc7c87d7c2a97` | `recall/PROJECT-DIRECTIVES.md` | Make non-owned resources observation-only across their entire lifecycle; make import offers Manage-only and require the user's explicit import/original-retention/removal choice. |
+
 **Patch note:** Entry 0002 is retained unchanged as required by the append-only history rule, but its generated hunk ordering is not a valid application patch. Use 0003 as the authoritative, verified diff for this correction.
