@@ -16,3 +16,5 @@ patch.
 | [0004 — full lifecycle boundary and Manage import choice](0004-2026-12-08-full-lifecycle-boundary-and-manage-import-choice.patch) | 2026-12-08 | `f965830e0e2a55944e24478703cdc7c87d7c2a97` | `recall/PROJECT-DIRECTIVES.md` | Make non-owned resources observation-only across their entire lifecycle; make import offers Manage-only and require the user's explicit import/original-retention/removal choice. |
 
 **Patch note:** Entry 0002 is retained unchanged as required by the append-only history rule, but its generated hunk ordering is not a valid application patch. Use 0003 as the authoritative, verified diff for this correction.
+
+| [0005 — session closeout](0005-2026-12-08-session-closeout.patch) | 2026-12-08 | `e18c389917e1240aa484955c9e91b1c84891c0e6` | `57db3e07d186a9699dd3df25f4ee2d3848c4e078` | `recall/CURRENT-STATE.md`, `recall/SESSION-CLOSEOUT-2026-12-08.md` | Record the full-lifecycle directive, verified repository state, implementation corrections, test result, outstanding enforcement gaps and resume point. |
