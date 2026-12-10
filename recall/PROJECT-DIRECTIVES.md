@@ -99,7 +99,31 @@ nor a chat summary replaces checking the repositories.
 9. When reporting progress, separate **documented design**, **implemented**,
    **tested/validated**, **not tested**, and **pending**. Never promote one
    category into another.
-10. Within the owner's documented architecture, naming, protection levels, and
+
+10. Do not send the owner hunting through the repository to locate files
+    and edit them manually. Inspect and establish the exact paths yourself.
+    When the owner needs to apply a local file change, provide a complete,
+    ready-to-run terminal command block that performs the change from the
+    correct repository/worktree, with necessary checks and the actual content
+    or patch included. Do not substitute vague directions such as "open this
+    file and change these lines". Use another method only when terminal
+    execution is unsuitable or the owner requests it. Never assume a local
+    path or working-tree state; verify it or state the one required uncertainty.
+11. Do not explain Romy's purpose, architecture, repository structure, or
+    already-established design unless the owner asks or that context is
+    necessary to resolve a specific implementation decision, risk or blocker.
+    Keep responses focused on the immediate work and the information needed
+    to act. Do not spend conversation context repeating project descriptions.
+12. Useful, relevant advice is welcome. Offer it when it identifies a concrete
+    improvement, risk, omission or consequence that could affect the owner's
+    goal. Do not add empty praise, approval or validation of the owner's
+    choices (for example, saying a choice is "right", "good", or "smart")
+    merely as conversational filler. The owner does not need reassurance that
+    an established choice is correct. Respect the owner's design and choices
+    unless a material issue is identified; if one is, explain the specific
+    issue concisely and ask one focused question only when a decision is
+    genuinely required.
+13. Within the owner's documented architecture, naming, resource boundary, and
     repository boundaries, the assistant may make routine implementation choices
     (internal types, helper structure, test layout, formatting, and conventions
     consistent with existing code) and proceed directly to implementation and
@@ -116,61 +140,87 @@ nor a chat summary replaces checking the repositories.
    models, model sources, inference engines, runtimes, applications, media and
    speech systems, libraries, utilities, formats, assets, APIs, CLIs and
    workflows.
-3. Romy should discover and maintain a unified resource inventory, understand
-   what each resource can actually do, and select resources dynamically for a
-   user's requested work. Do not constrain her to a fixed provider/model/tool
-   menu.
+3. Romy should maintain a unified inventory of resources she owns, installs or
+   explicitly imports. Any passive discovery of other local resources is
+   informational only; it does not make those resources available for use.
+   Understand the actual capabilities of Romy's managed resources and select
+   among them dynamically for the requested work. Do not constrain her to a
+   fixed provider/model/tool menu.
 4. A model must be evaluated against the actual requested pipeline. Record
    whether each model/pipeline pairing is suitable. If a required stage is
    unsupported or incompatible, report that pipeline as unavailable for that
    model with the specific reason/evidence.
-5. The application is intended to be browser-based as a coherent Studio
-   experience, with the existing native Manager remaining a separate
-   administration client. Do not collapse the Manager, Core and Studio into
-   duplicate authorities.
+5. The product component boundaries are:
+   - **RomyCore** is the local system application: Romy's system-services
+     stack, manager and controller, with its native system interface.
+   - **Romy-Face** is the browser interface.
+   - **Romy-Know**, **Romy-Think**, **Romy-Learn** and **Romy-Speak** are
+     distinct Romy components.
+   The existing Go Core service and native Qt interface are implementation
+   layers within RomyCore, not separate product authorities. Do not describe
+   the native interface or the browser interface as separate Manager/Studio
+   products, and do not create competing Core authorities.
 
-## 5. Resource protection, permission and lifecycle boundaries
+## 5. Romy's resource boundary
 
-The accepted operational protection levels are exactly:
+**Romy manages Romy. She touches nothing else.**
 
-- **Level 1 — Directly managed by Romy.**
-- **Level 2 — Managed through an adapter.**
-- **Level 3 — Detected and utilized, without Romy owning installation or
-  lifecycle.**
-- **Level 4 — Catalogued / unsupported.**
-
-These levels describe operational authority. They are not inventory filters
-and not a fixed menu.
-
-1. Inventory/discovery, interface use, permission to perform an operation, and
-   ownership of installation/process/model-store/application lifecycle are
-   distinct facts.
-2. An externally managed resource may still be inventoried, probed and used
-   through an available API, CLI, library or hardware interface when the
-   connection, operation and authorization permit it.
-3. Romy must not take over an external owner's process, model store, database,
-   files or workflow merely because it can detect or communicate with them.
-4. Discovery alone must not mutate anything. Lifecycle or other state-changing
-   actions require the user's request and the relevant operation-specific
-   authorization.
-5. Do not introduce new ownership tiers or a parallel permission model.
-6. Current managed-only implementation gates are implementation gaps where
-   they conflict with this accepted design; do not turn those limitations into
-   permanent policy.
-
+1. Romy is self-contained and owns the complete lifecycle of the resources in
+   her managed environment. She may interact with, operate or use only
+   resources she owns. Ownership covers the entire lifecycle, not merely
+   connection or process supervision.
+2. Romy may passively observe the presence and basic identifying metadata of
+   local resources she does not own. Observation is informational only. It
+   does not permit probing, health checks, API/HTTP requests, CLI execution,
+   library calls, model loading, private application/database/store/workflow
+   inspection, connection, use, routing, assignment, monitoring, configuration,
+   installation changes, updates, repair, start/stop, or removal.
+3. **Discovery creates an opportunity to offer; it does not create permission
+   to act.** A discovered resource, connector definition, executable, open
+   port, URL or existing configuration is not permission, ownership or
+   authority. No permission tier or inferred exception can override this
+   boundary.
+4. Manage is the only place where Romy offers to import a discovered local
+   model, utility or other resource. The conversational Face interface must
+   not initiate or offer these import/cleanup actions. The user chooses
+   whether to import; discovery never triggers an import or other change.
+5. The Manage import choice must let the user choose whether the original
+   installation is left in place or removed after import. Romy must verify
+   that the Romy-owned import is complete and usable before performing a
+   separately selected removal of the original. If the user chooses to leave
+   the original in place, Romy leaves it untouched. The user may also decline
+   the import. No original installation is removed by default or by implication.
+6. Import brings a copy/resource into Romy's own configured environment and
+   establishes Romy's ownership only over that imported copy or installation.
+   Import does not silently transfer ownership of the original or authorize
+   any other interaction with it.
+7. Romy must not take ownership of, operate or mutate an external owner's
+   processes, model stores, databases, files or workflows. External ownership
+   is not silently adopted.
+8. There is no Level 1–4 operational authority model. Do not reintroduce those
+   levels, an equivalent tier system, or a parallel permission architecture.
+9. Any action that changes a resource requires the user's explicit choice
+   through the appropriate Manage/Core operation. Discovery or availability is
+   never authorization.
 ## 6. Core, clients and service boundaries
 
-1. Romy Core is the central service and authority for application operations.
-2. The versioned REST/OpenAPI API and MCP server must expose the same underlying
+1. **RomyCore is the local system application** and the central manager,
+   controller and authority for Romy's system services and application
+   operations. Its system-services stack includes the existing Go Core service
+   and its versioned local API.
+2. The versioned REST/OpenAPI API and MCP server expose the same underlying
    Core service operations. They are interfaces to the same operations, not
    separate business-logic implementations.
-3. `romyctl`, native Manager and browser Studio are Core clients. They must
-   use Core operations and must not independently implement provider/backend
+3. `romyctl`, RomyCore's native system interface and Romy-Face use those Core
+   operations. They must not independently implement provider/backend
    management logic or call connector-native endpoints directly.
-4. Keep the existing Go Core/API and accepted architecture. Do not introduce a
-   duplicate backend, second Core, second supervisor or competing authority.
-5. The native Manager is C++/Qt 6 and uses the Core API. Do not replace it with
-   a root desktop application or move backend logic into the GUI.
+4. Keep the existing Go Core/API as part of RomyCore's system-services stack.
+   Do not introduce a duplicate backend, second Core, second supervisor or
+   competing authority.
+5. RomyCore's native C++/Qt 6 interface is the system-application interface;
+   Romy-Face is the browser interface. Neither is a separate competing
+   product or authority. Keep backend logic in the Core service layer rather
+   than moving it into the interface.
 6. The Knowledge Library is an independent service/product with its own
    storage, ingestion, API, CLI, administration, backup and lifecycle. Romy is
    its client; Romy must not directly own or mutate its database, content files
@@ -193,7 +243,7 @@ The owner-established implementation sequence is:
 
 1. **Finish and test the common Connector API contract.**
 2. **Integrate connectors into Romy using that contract**, including the unified
-   resource inventory and the accepted Level 1–4 protection model.
+   inventory of Romy-owned, installed and explicitly imported resources.
 3. **Centralize native endpoint mappings, access and translation** in the
    endpoint registry. Romy subsystems and clients call Core operations, never
    connector-specific native routes.
@@ -253,8 +303,10 @@ the application repository merely because an online guide exists.
 4. Storage roles are independently configurable: primary Knowledge Library
    storage, fast workspace/render staging, and optional deep asset archive.
    Discovery of a mount is advisory; never silently claim or select it.
-5. Preserve external backend ownership. Romy may connect to external backends
-   without taking ownership of their processes, stores, models or workflows.
+5. Romy operates only backends that she owns, installs or explicitly imports
+   into her managed environment. She does not connect to, probe, invoke or
+   route through unimported external backends, and does not take ownership of
+   their processes, stores, models or workflows.
 
 ## 11. Knowledge, learning and context directives
 
@@ -265,6 +317,7 @@ The owner established the component names and their distinct responsibilities:
   updates; preserve originals and apply confirmed changes as traceable diffs,
   revisions or alternatives.
 - **`romy-think`** — context engine using RAM/SSD/HDD tiers.
+- **`romy-speak`** — Romy's speech and voice component.
 - A dedicated approximately **0.5B-class context-manager worker** handles
   backlog and context data flow inside `romy-think`; it is not a fourth
   top-level subsystem.
@@ -285,8 +338,9 @@ owner explicitly changes priority.
 
 The application repository's `docs/architecture-status.md` contains the
 broader implementation queue. It must be read for context, but the current
-owner-directed connector task must not be displaced by the next queued Manager
-item while this active task remains unfinished.
+owner-directed connector task must not be displaced by the next queued
+RomyCore system-interface or administration task while this active task remains
+unfinished.
 
 ## 13. Change-control procedure for this file
 

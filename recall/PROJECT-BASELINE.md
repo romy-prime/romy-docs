@@ -13,6 +13,14 @@
 
 Do not merge these three repositories into a monorepo. Keep software documentation with the software even when online guides describe the same subsystem.
 
+## Romy product component names
+
+- **RomyCore** is the local system application: the system-services stack, manager and controller, with a native system interface.
+- **Romy-Face** is the browser interface.
+- **Romy-Know**, **Romy-Think**, **Romy-Learn** and **Romy-Speak** are distinct Romy components.
+- Product component names are not repository names. In particular, the `romycore` GitHub repository is the Gentoo overlay; it is not the product definition of RomyCore.
+- The existing Go Core service and native Qt interface are implementation layers within the RomyCore system application. Keep their actual implementation/validation status separate from the product architecture.
+
 ## Gentoo package identity and provider contracts
 
 - Romy-maintained replacements/specializations use a distinct `romy-` package-name prefix where an upstream package of the same name exists.
@@ -33,7 +41,7 @@ Do not merge these three repositories into a monorepo. Keep software documentati
 
 ## Runtime architecture
 
-- Romy Core is the central coordinator for provider lifecycle, model-management operations, and shared-store coordination.
+- RomyCore is the local system application and central manager/controller. Its system-services stack includes the Go Core service that coordinates provider lifecycle, model-management operations, and shared-store coordination.
 - The runtime manager launches and supervises registered provider processes directly. Managed Ollama providers are Core child processes, not separately managed provider systemd services.
 - System runtime identity is `romycore:romycore` (UID 996); the systemd unit is `romy.service`.
 - Managed and external providers are distinct lifecycle categories. An external endpoint must not be adopted into Core management just because it is reachable.
