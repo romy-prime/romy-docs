@@ -99,6 +99,13 @@ nor a chat summary replaces checking the repositories.
 9. When reporting progress, separate **documented design**, **implemented**,
    **tested/validated**, **not tested**, and **pending**. Never promote one
    category into another.
+10. Within the owner's documented architecture, naming, protection levels, and
+    repository boundaries, the assistant may make routine implementation choices
+    (internal types, helper structure, test layout, formatting, and conventions
+    consistent with existing code) and proceed directly to implementation and
+    verification without stopping for approval on each detail. Stop and ask only
+    when changing architecture, scope, priorities, external contracts, or
+    protected repositories.
 
 ## 4. Project identity and product intent
 
