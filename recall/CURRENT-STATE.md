@@ -2,7 +2,7 @@
 
 **Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
 
-**Last refreshed:** 2026-12-08 (good-night session closeout)  
+**Last refreshed:** 2026-12-10 (session closeout — see [SESSION-CLOSEOUT-2026-12-10.md](SESSION-CLOSEOUT-2026-12-10.md))
 **Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
 
 ## Active task
@@ -563,3 +563,29 @@ design. Re-fetch live branch heads before further edits.
 
 Session ended at the owner's request; the owner said they were not feeling
 well. No additional project decisions are inferred from that statement.
+
+---
+
+## Session closeout — 2026-12-10
+
+See [SESSION-CLOSEOUT-2026-12-10.md](SESSION-CLOSEOUT-2026-12-10.md) for the complete handoff record.
+
+### Verified repository heads (2026-12-10)
+
+- `romy-prime/romy` (`main`): `bbe57a518f4f3ca3abb394f141a37b08d84cfe02`
+- `romy-prime/-romy-workbench` (`feature/connector-api-foundation`): `bbe57a518f4f3ca3abb394f141a37b08d84cfe02`
+- `romy-prime/romycore` (`main`): `6c9fdbd93d72b157d1b0c2aff3fae1c2b6722ce8`
+- `romy-prime/romy-docs` (`main`): updated with this closeout and `SESSION-CLOSEOUT-2026-12-10.md`
+
+### Key milestones completed & validated on 2026-12-10
+
+- Consolidated workbench into `romy` `main` and cleaned up all 16 historical `romy-dev*` directories and stale worktree.
+- Packaged `sci-ml/romy-9999`, `sci-ml/romy-meta-9999`, and `sci-ml/romy-llama-cpp-9999` in `romycore` (`pkgcheck scan` = 0 findings).
+- Validated live ZN2 `emerge` of `sci-ml/romy-9999`, `romy.service` supervising all 3 managed Ollama instances (`11434`, `11435`, `11436`), live SSE token streaming via `POST /api/v1/pipelines/execute/stream`, and `romyctl models gguf` (`/srv/models/providers/llama.cpp/models`).
+- Implemented managed `llama.cpp` runtime supervision + pure-Go GGUF header parser/scanner (`b02b9aa`) and managed ComfyUI connector + `media.image.generate` pipeline + **Romy-Face** inline image Studio (`bbe57a5`), passing all 19 Go packages with `-race` and Qt 6 `manager/` build + `ctest`.
+
+### Immediate resume steps
+
+1. Verify `sci-ml/romy-llama-cpp-9999` emerge finished on ZN2 (`cuda vulkan rocm openmp -opencl`, `gfx1036`, Zen 5 CPU flags).
+2. Re-emerge `sci-ml/romy` on ZN2 (`emerge -1av sci-ml/romy && systemctl restart romy.service`) to pick up ComfyUI (`bbe57a5`).
+3. Live smoke-test managed `llama-server` / ComfyUI, then choose next track (Romy-Face Markdown + chat persistence, or Manager managed-import + verifiable ownership).
