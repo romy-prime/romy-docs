@@ -2,7 +2,7 @@
 
 **Purpose:** The live handoff snapshot for resuming Romy work. Read this after `PROJECT-DIRECTIVES.md` and `README.md`, as directed by `CHATGPT-START-HERE.md`.
 
-**Last refreshed:** 2026-12-10 (session closeout — see [SESSION-CLOSEOUT-2026-12-10.md](SESSION-CLOSEOUT-2026-12-10.md))
+**Last refreshed:** 2026-12-11 (pre-reboot session closeout — see [SESSION-CLOSEOUT-2026-12-11.md](SESSION-CLOSEOUT-2026-12-11.md))
 **Authority:** This is a dated working snapshot, not an owner directive and not a substitute for inspecting live repositories, source, tests or local machine state.
 
 ## Active task
@@ -589,3 +589,29 @@ See [SESSION-CLOSEOUT-2026-12-10.md](SESSION-CLOSEOUT-2026-12-10.md) for the com
 1. Verify `sci-ml/romy-llama-cpp-9999` emerge finished on ZN2 (`cuda vulkan rocm openmp -opencl`, `gfx1036`, Zen 5 CPU flags).
 2. Re-emerge `sci-ml/romy` on ZN2 (`emerge -1av sci-ml/romy && systemctl restart romy.service`) to pick up ComfyUI (`bbe57a5`).
 3. Live smoke-test managed `llama-server` / ComfyUI, then choose next track (Romy-Face Markdown + chat persistence, or Manager managed-import + verifiable ownership).
+
+---
+
+## Session closeout — 2026-12-11 (pre-reboot checkpoint)
+
+See [SESSION-CLOSEOUT-2026-12-11.md](SESSION-CLOSEOUT-2026-12-11.md) for the complete handoff record.
+
+### Verified repository heads (2026-12-11)
+
+- `romy-prime/romy` (`main`): `f0a51bd0ba129d10fb49ccc2a6ff0e920c9f5ca4` (synced)
+- `romy-prime/-romy-workbench` (`feature/connector-api-foundation`): `f0a51bd0ba129d10fb49ccc2a6ff0e920c9f5ca4` (synced)
+- `romy-prime/romycore` (`main`): `3d1dc7f` (synced)
+- `romy-prime/romy-docs` (`main`): updated with `SESSION-CLOSEOUT-2026-12-11.md`
+
+### Key milestones completed & validated on 2026-12-10/11
+
+- **Live ZN2 3-tier `llama.cpp` validation PASS:** `llama-cuda` (`CUDA0` RTX 4060, `:8080`), `llama-igpu` (`Vulkan1` Ryzen 9 9950X iGPU, `:8081`), and `llama-cpu` (Zen 5 AVX-512 CPU, `:8082`) all ran under `romy.service` and streamed SSE tokens cleanly (`ROCm0` `gfx1036` NaN-logit failure documented; `Vulkan1` validated).
+- **Live ZN2 Manage-only import & ownership ledger PASS (`46c181b`):** Preview, approved copy + SHA-256 + GGUF v3 header verification, separate post-verification `remove-source`, and runtime attestation (`Verified: 5, Failed: 0`, external `11437` untouched).
+- **Track 2 & `romy-manager` desktop entry (`afcb3eb`, `romycore` `3d1dc7f`):** Romy-Face Markdown + syntax-highlighted code copy, SQLite saved chat sessions (`dev-db/sqlite:3` in `romy-9999.ebuild`), `chat.general` tuning, and `romy-manager.desktop` + SVG icon (`desktop-file-validate` = 0 hints, `pkgcheck scan` = 0 findings).
+- **Phases 2 & 3 (`f0a51bd`):** Core hardware VRAM discovery, `coach.advise` capability, universal hardware-fit + CPU-only onboarding + live workload-aware Coach advisor + hardware-gated Sources Catalog API (`GET /api/v1/advisor/{setup,catalog,matrix}`, `POST /api/v1/advisor/recommend`), and full dark-slate sidebar rewrite of Qt 6 `romy-manager`. All 22 Go packages (`-race`) and Qt 6 Ninja build + `ctest` passed.
+
+### Exact resume point after reboot
+
+1. `sudo emerge --sync romycore && sudo emerge -1av sci-ml/romy`
+2. `sudo systemctl daemon-reload && sudo systemctl restart romy.service`
+3. Live test the rewritten **Romy Manager** (from desktop menu), **Romy-Face** Markdown/sessions, and `h3x` post-reboot `video,render,portage` group access, then continue to Phase 4 (context window controls & Knowledge Library / `romy-know`).
