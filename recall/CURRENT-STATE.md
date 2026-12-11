@@ -596,22 +596,23 @@ See [SESSION-CLOSEOUT-2026-12-10.md](SESSION-CLOSEOUT-2026-12-10.md) for the com
 
 See [SESSION-CLOSEOUT-2026-12-11.md](SESSION-CLOSEOUT-2026-12-11.md) for the complete handoff record.
 
-### Verified repository heads (2026-12-11)
+### Verified repository heads (2026-12-11, 02:24 EST)
 
-- `romy-prime/romy` (`main`): `f0a51bd0ba129d10fb49ccc2a6ff0e920c9f5ca4` (synced)
-- `romy-prime/-romy-workbench` (`feature/connector-api-foundation`): `f0a51bd0ba129d10fb49ccc2a6ff0e920c9f5ca4` (synced)
+- `romy-prime/romy` (`main`): `63c0ed09d618c8276d1d49c06137b22b3c5c0e93` (synced)
+- `romy-prime/-romy-workbench` (`feature/connector-api-foundation`): `63c0ed09d618c8276d1d49c06137b22b3c5c0e93` (synced)
 - `romy-prime/romycore` (`main`): `3d1dc7f` (synced)
-- `romy-prime/romy-docs` (`main`): updated with `SESSION-CLOSEOUT-2026-12-11.md`
+- `romy-prime/romy-docs` (`main`): updated with late-night closeout in `SESSION-CLOSEOUT-2026-12-11.md`
 
 ### Key milestones completed & validated on 2026-12-10/11
 
 - **Live ZN2 3-tier `llama.cpp` validation PASS:** `llama-cuda` (`CUDA0` RTX 4060, `:8080`), `llama-igpu` (`Vulkan1` Ryzen 9 9950X iGPU, `:8081`), and `llama-cpu` (Zen 5 AVX-512 CPU, `:8082`) all ran under `romy.service` and streamed SSE tokens cleanly (`ROCm0` `gfx1036` NaN-logit failure documented; `Vulkan1` validated).
 - **Live ZN2 Manage-only import & ownership ledger PASS (`46c181b`):** Preview, approved copy + SHA-256 + GGUF v3 header verification, separate post-verification `remove-source`, and runtime attestation (`Verified: 5, Failed: 0`, external `11437` untouched).
 - **Track 2 & `romy-manager` desktop entry (`afcb3eb`, `romycore` `3d1dc7f`):** Romy-Face Markdown + syntax-highlighted code copy, SQLite saved chat sessions (`dev-db/sqlite:3` in `romy-9999.ebuild`), `chat.general` tuning, and `romy-manager.desktop` + SVG icon (`desktop-file-validate` = 0 hints, `pkgcheck scan` = 0 findings).
-- **Phases 2 & 3 (`f0a51bd`):** Core hardware VRAM discovery, `coach.advise` capability, universal hardware-fit + CPU-only onboarding + live workload-aware Coach advisor + hardware-gated Sources Catalog API (`GET /api/v1/advisor/{setup,catalog,matrix}`, `POST /api/v1/advisor/recommend`), and full dark-slate sidebar rewrite of Qt 6 `romy-manager`. All 22 Go packages (`-race`) and Qt 6 Ninja build + `ctest` passed.
+- **Phases 2 & 3 (`f0a51bd`, live ZN2 endpoints PASS):** Core hardware VRAM discovery, `coach.advise` capability, Advisor & hardware-gated Sources Catalog API (`GET /api/v1/advisor/{setup,catalog,matrix}`, `POST /api/v1/advisor/recommend`), and dark-slate sidebar rewrite of Qt 6 `romy-manager`.
+- **Unified single-root storage & 4-step Coach Setup Wizard (`46861ce`, `93684d4`, `63c0ed0`, automated tests PASS, live ZN2 emerge pending):** Core unified storage tree (`<root>/{models,contexts,comfyui,runtimes,workspace}`), `POST /api/v1/advisor/setup/{preview,apply}`, automatic Coach assignment (no manual user assignment), duplicate-pipe fix, Qt 6 `SetupWizardDialog`, and Qt `&&` label escaping.
 
-### Exact resume point after reboot
+### Exact resume point tomorrow
 
-1. `sudo emerge --sync romycore && sudo emerge -1av sci-ml/romy`
-2. `sudo systemctl daemon-reload && sudo systemctl restart romy.service`
-3. Live test the rewritten **Romy Manager** (from desktop menu), **Romy-Face** Markdown/sessions, and `h3x` post-reboot `video,render,portage` group access, then continue to Phase 4 (context window controls & Knowledge Library / `romy-know`).
+1. **Resolve portable/reproducible storage access for `romy.service` (NO hardcoded per-machine paths or manual systemd drop-ins):** Review `packaging/systemd/romy.service` (`ProtectHome` / `ProtectSystem` / `ReadWritePaths`) and runtime ownership so any user on any machine can pick any storage root (such as `/home/ai_ssd` and `/home/ai_hdd` on ZN2) cleanly through the Setup Wizard without per-machine systemd drop-in hacks.
+2. Address any remaining "one root path" wizard UX adjustments from the owner.
+3. Emerge updated `sci-ml/romy` on ZN2, verify `romy.service` starts cleanly with `/srv/models` retired, and live-test the Coach Setup Wizard + Romy-Face.

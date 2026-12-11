@@ -109,3 +109,44 @@ The controlling owner directives remain in [PROJECT-DIRECTIVES.md](PROJECT-DIREC
 Re-read `PROJECT-DIRECTIVES.md` and this closeout note, confirm current `git rev-parse --short HEAD` across
 `~/src/{romy,romy-workbench,romycore,romy-docs}`, and resume at step 1 above. Antigravity conversation ID for
 this session: `839211b3-a2df-4355-8e2b-f9966df0de37`.
+
+---
+
+## Late-night continuation closeout — 2026-12-11 (02:24 EST)
+
+Antigravity conversation ID for this continuation: `4bbe3f6d-8b62-4079-824f-e7857ae9d8d8`.
+
+### Verified repository heads at closeout
+
+| Repository | Branch | HEAD | Synced with origin |
+|---|---|---|---|
+| `romy-prime/romy` (`~/src/romy`) | `main` | `63c0ed09d618c8276d1d49c06137b22b3c5c0e93` | Yes |
+| `romy-prime/-romy-workbench` (`~/src/romy-workbench`) | `feature/connector-api-foundation` | `63c0ed09d618c8276d1d49c06137b22b3c5c0e93` | Yes |
+| `romy-prime/romycore` (`~/src/romycore`) | `main` | `3d1dc7f71cd7d9db04f1f9e51c482722b987f68f` | Yes |
+| `romy-prime/romy-docs` (`~/src/romy-docs`) | `main` | Updated in this closeout commit | Yes |
+
+### Completed & validated in this continuation
+
+1. **Live ZN2 post-reboot verification of `f0a51bd` (PASS):**
+   - Emerged `sci-ml/romy` (`f0a51bd`) with `romy-manager.desktop` and `romy-manager.svg` installed.
+   - Verified `h3x` groups (`wheel video render portage romy`), `llama-server --list-devices` (`CUDA0`, `ROCm0`, `Vulkan0`, `Vulkan1`), and live Core endpoints (`/api/v1/advisor/setup`, `/catalog`, `/matrix`, `/recommend`, `/api/v1/sessions`).
+2. **Unified single-root storage & 4-step Coach Setup Wizard (`46861ce`, `93684d4`, `63c0ed0`):**
+   - **Owner UX clarification implemented:** Users should not manually assign a Coach model or wire compute pipes; instead a step-by-step Coach Setup Wizard lets the user pick **one top-level storage root** (e.g., on a dedicated fast SSD off the OS root disk) so `<root>/models/` (shared `flock-directory-v1`-locked store across all pipes), `<root>/contexts/`, `<root>/comfyui/`, `<root>/runtimes/`, and `<root>/workspace/` live together, and clearly separates **Your Choices** from **Handled Automatically**.
+   - Added Core endpoints `POST /api/v1/advisor/setup/preview` (read-only, with pre-flight storage writability checks) and `POST /api/v1/advisor/setup/apply` (`approved: true`, automatic Coach assignment including post-pull auto-assign via `InstallModelAndAssign`, and re-pointing existing managed Ollama pipes' `OLLAMA_MODELS` when changing to a new unified root).
+   - Fixed wizard duplicate-pipe detection (`ComputeBackendDisplayTags` matching for legacy `execution_target: "unverified"` slots, plus `OLLAMA_VULKAN=1` and `OLLAMA_LLM_LIBRARY=cpu*` recognition).
+   - Built 4-step Qt 6 `SetupWizardDialog` (`manager/src/setup_wizard.*`), streamlined `HomePage`, and fixed Qt `&&` mnemonic escaping across `manager/src/`.
+   - **Automated validation PASS (`63c0ed0`):** `go test -count=1 -race ./...` (all 22 packages), `go vet ./...`, OpenAPI YAML parse (65 paths), `git diff --check`, and Qt 6 `manager/` Ninja build + `ctest` (1/1).
+
+### Live ZN2 host state at closeout (important for tomorrow)
+
+- The owner cleared/retired `/srv/models` and mounted two fresh dedicated AI drives under `/home`:
+  - `/home/ai_ssd` (`/dev/nvme0n1p1`, `btrfs`, `compress=zstd:3,ssd,discard=async`)
+  - `/home/ai_hdd` (`/dev/sda3`, `xfs`)
+- `63c0ed0` has **not** yet been emerged on ZN2; ZN2 currently still has the `93684d4` binary and old `/usr/lib/systemd/system/romy.service` (which had hardcoded `ReadWritePaths=/etc/romycore /srv/models /srv/kb /srv/aistor` and `ProtectHome=true`).
+- Consequently, `romy.service` is currently stopped/crash-looping (`status=226/NAMESPACE` on missing `/srv/models`), and `/etc/systemd/system/romy.service.d/storage.conf` still contains the partial test drop-in from `02:11`.
+
+### First priority to resolve tomorrow (owner directive — reproducibility & portability)
+
+- **Do NOT rely on per-machine hardcoded paths or manual systemd drop-ins (`ReadWritePaths=/home/ai_ssd ...`)!**
+- The owner rightly pointed out that Romy is meant to be **reproducible and usable on other machines**: a user choosing *any* valid storage folder in the Setup Wizard (whether under `/home/...`, `/mnt/...`, `/srv/...`, or XDG home) must not hit `ProtectHome=true` / `ProtectSystem=strict` `ReadWritePaths=` failures or have to hand-edit systemd drop-ins per machine.
+- **Start tomorrow by resolving the portable `romy.service` / runtime-mode storage-access architecture first** (e.g., removing machine-specific `/srv/*` paths from `romy.service` completely, deciding the right systemd/user-service permission model so user-selected storage roots work out-of-the-box on any Gentoo/Linux machine without manual drop-in edits, and also addressing any remaining "backwards to one root path" UX feedback from the owner), then emerge and live-validate the wizard end-to-end on ZN2.
