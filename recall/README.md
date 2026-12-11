@@ -30,6 +30,7 @@ or duplicate those directives.
 - [Retired experiments](RETIRED-EXPERIMENTS.md) — DreamzInColor, Romy-AI, and Frag-AI history; explicitly separates retired names from current package scope.
 
 - [Knowledge, learning, and think architecture](KNOWLEDGE-LEARNING-THINK-ARCHITECTURE.md) — proposed `romy-know`, `romy-learn`, `romy-think`, the 0.5B-class context-management worker, and the RAM/SSD/HDD context lifecycle.
+- [Installer, configuration, and multi-tier memory architecture](INSTALLER-CONFIG-MEMORY-ARCHITECTURE.md) — owner-approved first-run installer model, partition-only storage safety, `/etc/romycore.conf` + `/etc/romycore.d/` hierarchy, portable `romy.service`, and 5-layer modality-preserving memory/context design.
 
 ## ZN2 runtime and shared storage
 
