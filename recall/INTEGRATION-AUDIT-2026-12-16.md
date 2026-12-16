@@ -139,3 +139,64 @@ The existing API map is explicit that new Manager operations must first be imple
 - `romy-docs` `main` at `11555c707a97bedba2468742fe7dfa7902b28d18`.
 - `-romy-workbench` `feature/connector-api-foundation` at `e18aade8a8ad10fc4f4306f00a0b868d6b19ff69`.
 - User-provided local repository inspection and live Core API output from 2026-12-16.
+
+
+## 7. Romy-Manager functional review
+
+The Manager source was reviewed beyond its page inventory, including the Qt navigation, page-to-Core calls, import/ownership behavior, runtime page, installer entry point, CMake targets, tests and CI workflow.
+
+### Current Manager structure
+
+- Seven top-level navigation entries: Home & Coach; What Romy Can Do; Models & Tools; Memory & Knowledge; Imports & Ownership; Storage; Advanced.
+- Advanced contains five tabs: System Overview, Backends & Discovery, Models & Jobs, Assignments, and Runtimes.
+- Expert Mode defaults to off for a new UI settings profile. It hides the last three top-level entries (Imports & Ownership, Storage and Advanced); the Setup Wizard remains separately accessible. This is a deliberate visibility choice in the current source, but should be considered when validating the first-run and normal-user experience.
+- The active first-run entry point is `InstallerWizardDialog`, which invokes the separate `romy-provision` executable. `SetupWizardDialog` is still compiled by CMake but is not referenced by `MainWindow` in the inspected source. Treat it as a possible legacy duplicate, not as safe-to-delete until all repository references and intended behavior are checked.
+
+### What the existing pages actually do
+
+- **Home / Coach and Pipelines:** present the overview and pipeline/capability views using Core-backed data.
+- **Models & Tools / Advanced Models & Jobs:** catalogue, installed inventory, model lifecycle jobs and assignments use Core APIs. Destructive model actions remain confirmation/approval gated.
+- **Backends & Discovery:** backend registration and management are Core-backed. The passive observation action calls `GET /api/v1/connectors/discover`; candidates can be declined or restored. Non-owned resources remain observation-only.
+- **Imports & Ownership:** the page supports explicit local model-file import (preview, copy into a Romy-managed store, SHA-256/format verification, retain original) and a separate, re-verified original-file removal action. It also displays ownership records, verifies ownership and attests managed runtimes. It is not yet a general import UI for discovered applications, services or arbitrary local utilities.
+- **Memory & Knowledge:** this is a real Core-backed page for Core memory records, curation queue/lifecycle and the existing Core topic-knowledge collections/documents/ingestion/search endpoints. Those routes are implemented in `internal/httpapi/server.go` and `internal/httpapi/memory.go`. This does not make the separately specified Romy-Know / independent Knowledge Library service complete.
+- **Storage:** application locations and model storage are editable through Core, with diagnostics and provider-store discovery. The Knowledge Library tab is explicitly informational: its text says the independent Library service and storage-settings API are not connected and does not write the legacy Core migration field.
+- **Runtimes:** the current page manages Core provider runtime registrations and their supported lifecycle. It is not a general Python virtual-environment manager and does not configure the independent Python runtime root.
+
+### Important boundary: Manager is not currently the coding IDE or package workbench
+
+The Core has a substantial coder API and Romy-Face has `web/src/coder.js`, but the inspected Qt Manager does not instantiate a coding-workspace page or call the `/coder/*` endpoints. This is not a reason to duplicate the browser coding workspace in Qt. The Manager's missing role is system-side configuration and operational control for that workflow: workspace/runtime configuration, verified diagnostics, build/test environment administration and packaging-target status.
+
+No Gentoo ebuild author/build/QA workflow, Arch PKGBUILD/makepkg workflow, SteamOS compatibility workflow, or cross-distribution packaging adapter is exposed by the Manager source reviewed. The Gentoo ebuild builds and installs the Manager when `gui` is enabled, but that is packaging Romy itself, not a packaging-engineering capability inside Romy.
+
+### API contract drift — high priority
+
+A source-level comparison of `internal/httpapi/server.go` route registrations against `api/openapi.yaml` found:
+
+- 209 registered HTTP handlers in the Go server, including the static `GET /` UI handler.
+- 76 documented OpenAPI operations.
+- 132 API handlers are registered but absent from the OpenAPI contract (the additional unmatched handler is the static UI route).
+
+The omissions include the complete coder API family, Core memory and topic-knowledge endpoints used by the Manager, speech, restore, video-generation, credentials, network/WireGuard and several advisor operations. The server has these handlers; the issue is that the checked-in OpenAPI contract does not describe them. In particular, the Manager's Memory & Knowledge page currently calls implemented Core routes that are not in the stated API source of truth.
+
+This is a project-wide contract-maintenance issue, not a reason to invent new UI endpoints. Before adding more clients or packaging workflows, reconcile the existing server routes and documented contract, preserving actual handler behavior and adding request/response schemas and tests. The route comparison is source inspection, not a live HTTP conformance test.
+
+### Manager build and test coverage
+
+- CMake provides two optional Qt test executables: Core API URL/client tests and model-inventory aggregation/filter tests.
+- These tests do not constitute full page/widget integration coverage, installer end-to-end coverage, or a live Core/Manager compatibility test.
+- The repository has a Qt 6 Manager GitHub Actions workflow using Ubuntu 24.04 and Qt 6; it configures, builds and runs the optional CTest targets when Manager paths change.
+- The push workflow run returned for the inspected `romy/main` commit was the Go test workflow. No Manager workflow run was returned for that commit; because the Manager workflow is path-triggered, this alone does not establish a CI failure.
+- No fresh local Qt build, GUI walkthrough or target-machine installer test was performed in this review.
+
+### Recommended next sequence from the evidence
+
+1. **Reconcile OpenAPI with the existing server first.** Document the implemented route surface, especially the already-used coder, memory and knowledge endpoints. Do not change route semantics just to fit an incomplete contract.
+2. **Run the existing Manager CI/build on the exact current source and add page/API contract tests.** Then perform a live walkthrough on ZN2.
+3. **Validate the active Installer Wizard end to end** against the documented partition-only rules, privilege boundary, service/config creation and rollback/error reporting. Keep the unused `SetupWizardDialog` untouched until its status is established.
+4. **Complete the missing independent service integrations** (Romy-Know storage API and Python runtime-root API) through their owning services and versioned contracts; the current Memory & Knowledge page is not a substitute for the independent Library.
+5. **Add the system-engineering controls that belong in Manager** only after Core owns the operations: repeatable diagnostics, structured logs, backup/restore verification, build/test environment visibility and packaging-target status.
+6. **Keep code editing in Romy-Face's existing coding workspace** unless the owner explicitly chooses another surface. Manager should configure and supervise the system capabilities rather than create a competing coding authority.
+
+## 8. Review limits
+
+This Manager review is read-only source inspection of GitHub `main` at `e18aade8a8ad10fc4f4306f00a0b868d6b19ff69`. It did not change application source, run a build, execute tests, launch the GUI, exercise the installer, call the live ZN2 Core API or modify any local system state. All implementation and runtime claims above are bounded by that evidence.
