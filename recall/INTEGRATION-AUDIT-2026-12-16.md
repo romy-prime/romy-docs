@@ -67,6 +67,8 @@ The source includes `cmd/romy-provision` and a native Installer Wizard. The prov
 
 The Gentoo ebuild builds and installs both `/usr/bin/romy-code-agent` and `/usr/bin/romy-live-dub`. Its systemd install section, however, installs only `romy.service` plus sysusers/tmpfiles definitions; the inspected `packaging/systemd/` tree has no dedicated code-agent or live-dub unit. The systemd installation guide documents only the Core service. This establishes a packaging/startup question, not proof that a dedicated unit is required: the intended user-session launch design must be checked before changing it.
 
+The provisioning source already enforces the owner's partition-only rule: whole physical disks are marked unselectable; only partition/LVM/crypt device types are considered; active swap, protected OS mounts and undersized partitions are rejected. The validation path rejects an unformatted partition unless `format_approved` is explicitly true, previews generated mount units and config snippets, and has tests for whole-drive rejection, OS/swap rejection, single-SSD defaults and multi-tier storage layouts. Existing mounted partitions are preserved when already mounted at their requested target. These are source-level checks and tests, not a fresh test run or a validation of ZN2's actual devices.
+
 The design and code presence still require target-machine validation. In particular, no filesystem or service changes should be attempted merely as part of this audit.
 
 ## 3. Live runtime evidence from ZN2
