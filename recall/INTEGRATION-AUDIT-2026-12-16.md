@@ -51,6 +51,16 @@ The coding workspace is already present in source:
 
 The application source contains `cmd/romy-live-dub/main.go`, with both interactive CLI mode and a loopback PipeWire bridge mode. This is evidence that the live-dubbing bridge exists in `romy`; it is **not** proof that it is equivalent to the separate `romycore-dub-studio` checkpoint or that the complete studio workflow has been integrated into Romy-Face. Those must be compared before consolidation.
 
+### Know, Think, Learn and Speak
+
+The product architecture names these as distinct components, but they do not all exist as separate deployable services in the inspected source:
+
+- **Think / Learn:** the current Go source contains `internal/memory`; `internal/memory/learn.go` implements queued session curation with confidence/review gates. Its comments describe the model-proposed Context Manager work as `romy-think` and the deterministic policy gate as `romy-learn`. This is implementation inside Romy's Core, not proof of separately installable Think/Learn services.
+- **Speak:** speech functionality is present in `internal/speech`, and `cmd/romy-live-dub` supplies the live PipeWire bridge. The standalone dubbing studio checkpoint remains a separate comparison item.
+- **Know:** the agreed Knowledge Library architecture defines an independent application/service with its own data, ingestion, indexes, API, CLI, admin UI and backups. The inspected `romy` source contains Core intake/memory code, but no independent Knowledge Library service, CLI or administration application. No separate Romy-Know repository appeared in the inspected `romy-prime` organization repositories. The Library therefore remains a documented product component and integration requirement, not a completed independent service.
+
+Do not treat Core's current `internal/intake` or `internal/memory` packages as substitutes for the independently owned Knowledge Library. Romy is intended to consume the Library through its versioned API.
+
 ### Installer and provisioning
 
 The source includes `cmd/romy-provision` and a native Installer Wizard. The provisioning CLI exposes inspect, validate and explicitly approved apply operations. The packaged systemd source includes the main `romy.service`, sysusers and tmpfiles definitions. The installer architecture specifies partition-only selection, the `romycore:romycore` identity, `/etc/romycore.conf` and `/etc/romycore.d/`, storage tiers and post-install verification.
