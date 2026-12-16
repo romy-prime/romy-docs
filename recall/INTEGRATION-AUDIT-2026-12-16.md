@@ -55,6 +55,8 @@ The application source contains `cmd/romy-live-dub/main.go`, with both interacti
 
 The source includes `cmd/romy-provision` and a native Installer Wizard. The provisioning CLI exposes inspect, validate and explicitly approved apply operations. The packaged systemd source includes the main `romy.service`, sysusers and tmpfiles definitions. The installer architecture specifies partition-only selection, the `romycore:romycore` identity, `/etc/romycore.conf` and `/etc/romycore.d/`, storage tiers and post-install verification.
 
+The Gentoo ebuild builds and installs both `/usr/bin/romy-code-agent` and `/usr/bin/romy-live-dub`. Its systemd install section, however, installs only `romy.service` plus sysusers/tmpfiles definitions; the inspected `packaging/systemd/` tree has no dedicated code-agent or live-dub unit. The systemd installation guide documents only the Core service. This establishes a packaging/startup question, not proof that a dedicated unit is required: the intended user-session launch design must be checked before changing it.
+
 The design and code presence still require target-machine validation. In particular, no filesystem or service changes should be attempted merely as part of this audit.
 
 ## 3. Live runtime evidence from ZN2
